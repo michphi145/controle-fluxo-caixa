@@ -29,6 +29,7 @@ public class SegurancaConfig {
                 .authorizeHttpRequests(autorizacao -> autorizacao
                         .requestMatchers(HttpMethod.POST, "/api/v1/lancamentos").hasRole("OPERADOR")
                         .requestMatchers(HttpMethod.GET, "/api/v1/lancamentos").hasAnyRole("OPERADOR", "CONSULTA")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/lancamentos/exportacao.csv").hasAnyRole("OPERADOR", "CONSULTA")
                         .anyRequest().denyAll());
         return http.build();
     }

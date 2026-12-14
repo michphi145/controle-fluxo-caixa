@@ -117,6 +117,12 @@ POST /api/v1/lancamentos/{id}/estornos
 
 O registro retorna `201 Created` com o identificador do lançamento e a data de referência aceita. O estorno retorna `201 Created` com o identificador da movimentação criada. A listagem retorna `200 OK` e usa `inicio` e `fim`. Uma repetição com a mesma chave de idempotência e o mesmo conteúdo recupera o resultado original. A tentativa de criar um segundo estorno recebe `409 Conflict` (**RN2**). Uma data fora da janela aceita recebe `422 Unprocessable Content` (**DC2**).
 
+**Serviço de Lançamentos. Rota pública de exportação**
+
+GET /api/v1/lancamentos/exportacao.csv?inicio&fim
+
+O arquivo usa ponto e vírgula como separador e codificação UTF-8.
+
 **Serviço de Lançamentos. Rotas internas para Saldo diário**
 
 ```http

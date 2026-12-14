@@ -102,6 +102,33 @@ components:
     Proibido403:
       description: Conta sem permissão para a operação.
 paths:
+  /api/v1/lancamentos/exportacao.csv:
+    get:
+      summary: Exporta o movimento líquido diário e os lançamentos detalhados do período em CSV (RF13, QA9)
+      parameters:
+        - name: inicio
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: fim
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: >-
+            CSV separado por ponto e vírgula, com as colunas tipo_registro, data_referencia, id_lancamento,
+            tipo_lancamento, descricao, valor_centavos, creditos_centavos, debitos_centavos e movimento_liquido_centavos. tipo_registro
+            é consolidado (total da data, com zero para datas sem movimento) ou detalhe (lançamento).
+          content:
+            text/csv:
+              schema: { type: string }
+        '400':
+          description: Período inválido (inicio posterior a fim).
+        '401':
+          description: Credencial ausente ou inválida.
+        '403':
+          description: Conta sem permissão de leitura.
   /api/v1/lancamentos:
     post:
       summary: Registrar um lançamento

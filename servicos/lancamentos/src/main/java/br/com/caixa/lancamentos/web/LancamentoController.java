@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.caixa.lancamentos.domain.Lancamento;
+import br.com.caixa.lancamentos.exportacao.ExportacaoCsv;
 import br.com.caixa.lancamentos.service.LancamentoService;
 import jakarta.validation.Valid;
 
@@ -44,6 +46,17 @@ public class LancamentoController {
         Lancamento lancamento = service.registrar(conta.getName(), chave, request.tipo(), request.descricao(),
                 request.valorCentavos(), request.dataReferencia());
         return ResponseEntity.status(HttpStatus.CREATED).body(LancamentoResponse.de(lancamento));
+    }
+
+    @GetMapping("/exportacao.csv")
+    public ResponseEntity<String> exportar(@RequestParam LocalDate inicio, @RequestParam LocalDate fim) {
+        if (inicio.isAfter(fim)) {
+            throw new PeriodoInvalidoException("O parâmetro inicio não pode ser posterior a fim.");
+        }
+        String csv = ExportacaoCsv.gerar(inicio, fim, service.listar(inicio, fim));
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("text/csv;charset=UTF-8"))
+                .body(csv);
     }
 
     @GetMapping
