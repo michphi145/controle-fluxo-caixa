@@ -73,10 +73,17 @@ Pasta: `docs\Operação\Ensaio-previo`. A rodada oficial será em `docs\Operaç�
 - p95 de 992 ms, contra a meta de 5000 ms; mínimo de 475 ms e máximo de 996 ms.
 - Limitações: amostras em sequência, sem carga concorrente, em uma máquina, com 30 amostras. A oficial deve usar amostra maior e registrar as condições.
 
-## QA8 — Exposição das rotas (ensaio, parcial)
+## QA8 — Exposição das rotas (ensaio, critério revisado)
 
 - Pela borda Nginx, as rotas de negócio respondem `200` com credencial, e `/api/interna` e `/actuator` respondem `403`, com ou sem credencial.
 - Critério revisado em 13/12/2026: a parte de acesso interno da identidade da Consolidação ao feed e ao recorte saiu do critério, porque o canal escolhido é RabbitMQ.
+
+## QA7 — Alerta de atualização atrasada (aguardando implementação e execução)
+
+- Não há resultado de ensaio para este critério.
+- O verificador, a regra de abertura e recuperação do episódio e o webhook de teste ainda não estão implementados. O Docker Compose ainda não os inclui.
+- O plano de verificação (`plano-verificacao-alerta-de-saldo.md`) não está no projeto. A fonte da idade da pendência precisa ser confirmada antes da execução.
+- O critério permanece no escopo de aceite do MVP local (RNF12). Sem a execução, o MVP local não pode ser apresentado como integralmente aceito. F1 e F2 demonstram continuidade e retomada, e o alerta é registrado separadamente.
 
 ## Decisão de canal e escopo do QA8
 
