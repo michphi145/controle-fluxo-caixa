@@ -94,7 +94,7 @@ public class LancamentoService {
         if (idempotencia.tentarInserir(estabelecimento, conta, chave, hash, id, agora) == 0) {
             throw new ChaveJaUsada();
         }
-        Lancamento lancamento = new Lancamento(id, tipo, descricao, valorCentavos, dataReferencia, agora);
+        Lancamento lancamento = new Lancamento(id, tipo, descricao, valorCentavos, dataReferencia, agora, conta);
         lancamentos.inserir(lancamento);
         outbox.inserir(new EventoOutbox(UUID.randomUUID(), id, agora));
         return lancamento;

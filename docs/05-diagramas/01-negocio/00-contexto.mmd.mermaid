@@ -1,0 +1,34 @@
+flowchart LR
+    %% ATOR
+    COMERCIANTE(("👤 Comerciante"))
+
+    %% DOMÍNIO CORE
+    subgraph CORE ["Domínio Core"]
+        direction TB
+        SISTEMA["Controle de Caixa"]
+    end
+
+    %% SISTEMAS EXTERNOS (FORA DO ESCOPO)
+    subgraph EXTERNOS ["Fora do Escopo"]
+        direction TB
+        NF["Emissão de Notas Fiscais"]
+        ESTOQUE["Controle de Estoque"]
+        CLIENTES["Cadastro de Clientes"]
+    end
+
+    %% INTERAÇÕES
+    COMERCIANTE -->|"Utiliza"| SISTEMA
+    
+    %% INDICAÇÃO DO QUE ESTÁ FORA
+    SISTEMA -.->|"Não integra"| NF
+    SISTEMA -.->|"Não integra"| ESTOQUE
+    SISTEMA -.->|"Não integra"| CLIENTES
+
+    %% ESTILOS
+    classDef ator fill:#e2e3e5,stroke:#383d41,stroke-width:2px;
+    classDef core fill:#cce5ff,stroke:#004085,stroke-width:2px;
+    classDef externo fill:#f8f9fa,stroke:#adb5bd,stroke-dasharray: 5 5;
+
+    class COMERCIANTE ator;
+    class SISTEMA core;
+    class NF,ESTOQUE,CLIENTES externo;

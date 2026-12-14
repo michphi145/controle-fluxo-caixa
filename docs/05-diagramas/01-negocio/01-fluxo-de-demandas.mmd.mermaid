@@ -1,0 +1,43 @@
+flowchart LR
+    %% NÓS LIMPOS
+    IDEA["💡 Ideia Bruta"]
+    GATE_IN{"Gate de Entrada\n(Avaliação de Negócio)"}
+    DESCARTADOS["🗑️ Descartados"]
+    
+    REF_NEG["📝 Preencher Checklist 05\n(Refinamento de Negócio)"]
+    RF["📄 Requisito Formal"]
+    
+    REF_TEC["⚙️ Preencher Checklist 06\n(Refinamento de Tecnologia)"]
+    GATE_OUT{"Gate de Saída\n(Alocação em Entrega)"}
+    
+    ENTREGA["🚀 Alocado em Entrega"]
+    BACKLOG["⏳ Requisitos Não Alocados"]
+
+    %% CONEXÕES
+    IDEA --> GATE_IN
+    GATE_IN -->|"Rejeitada"| DESCARTADOS
+    GATE_IN -->|"Aprovada"| REF_NEG
+    REF_NEG --> RF
+    RF --> REF_TEC
+    REF_TEC --> GATE_OUT
+    GATE_OUT -->|"Sim"| ENTREGA
+    GATE_OUT -->|"Não"| BACKLOG
+
+    %% ESTILOS
+    classDef idea fill:#fff3cd,stroke:#856404,stroke-width:2px;
+    classDef gate fill:#e2e3e5,stroke:#383d41,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef descarte fill:#f8d7da,stroke:#721c24;
+    classDef negocio fill:#d1ecf1,stroke:#0c5460;
+    classDef req fill:#cce5ff,stroke:#004085;
+    classDef tec fill:#d4edda,stroke:#28a745;
+    classDef entrega fill:#d4edda,stroke:#28a745,stroke-width:2px;
+    classDef backlog fill:#f8f9fa,stroke:#6c757d;
+
+    class IDEA idea;
+    class GATE_IN,GATE_OUT gate;
+    class DESCARTADOS descarte;
+    class REF_NEG negocio;
+    class RF req;
+    class REF_TEC tec;
+    class ENTREGA entrega;
+    class BACKLOG backlog;

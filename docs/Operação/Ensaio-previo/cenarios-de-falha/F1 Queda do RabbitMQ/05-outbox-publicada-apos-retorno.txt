@@ -1,5 +1,0 @@
-﻿         publicado_em          | tentativas |     proxima_tentativa_em      |                                            ultimo_erro                                            
--------------------------------+------------+-------------------------------+---------------------------------------------------------------------------------------------------
- 2026-12-13 22:44:30.924189+00 |          4 | 2026-12-13 22:44:30.219695+00 | Broker indispon├¡vel ou sem confirma├º├úo: java.net.ConnectException: Connection refused: getsockopt
-(1 row)
-

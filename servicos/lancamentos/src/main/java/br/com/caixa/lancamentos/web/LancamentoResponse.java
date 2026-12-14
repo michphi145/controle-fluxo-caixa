@@ -13,10 +13,12 @@ public record LancamentoResponse(
         String descricao,
         long valorCentavos,
         LocalDate dataReferencia,
-        Instant registradoEm) {
+        Instant registradoEm,
+        String registradoPor) {
 
     public static LancamentoResponse de(Lancamento lancamento) {
         return new LancamentoResponse(lancamento.id(), lancamento.tipo(), lancamento.descricao(),
-                lancamento.valorCentavos(), lancamento.dataReferencia(), lancamento.registradoEm());
+                lancamento.valorCentavos(), lancamento.dataReferencia(), lancamento.registradoEm(),
+                lancamento.registradoPor());
     }
 }

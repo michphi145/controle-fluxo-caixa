@@ -19,7 +19,7 @@ class ExportacaoCsvTest {
     private static final LocalDate DIA_2 = LocalDate.of(2026, 12, 13);
 
     private static Lancamento lancamento(TipoLancamento tipo, String descricao, long valor, LocalDate dia, String quando) {
-        return new Lancamento(UUID.randomUUID(), tipo, descricao, valor, dia, Instant.parse(quando));
+        return new Lancamento(UUID.randomUUID(), tipo, descricao, valor, dia, Instant.parse(quando), "operador");
     }
 
     @Test

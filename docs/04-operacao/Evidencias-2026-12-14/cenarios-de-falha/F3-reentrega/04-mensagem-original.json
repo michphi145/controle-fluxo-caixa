@@ -1,0 +1,21 @@
+﻿{
+    "payload_bytes":  213,
+    "redelivered":  false,
+    "exchange":  "caixa.movimentacoes",
+    "routing_key":  "lancamento.registrado",
+    "message_count":  0,
+    "properties":  {
+                       "message_id":  "6753a3dd-f4ad-4217-b21a-720023903fb7",
+                       "priority":  0,
+                       "delivery_mode":  2,
+                       "headers":  {
+                                       "__TypeId__":  "br.com.caixa.lancamentos.publicacao.EventoLancamentoRegistrado",
+                                       "spring_listener_return_correlation":  "4030c641-158e-49ae-8247-e0f51f5d36b4",
+                                       "spring_returned_message_correlation":  "6753a3dd-f4ad-4217-b21a-720023903fb7"
+                                   },
+                       "content_encoding":  "UTF-8",
+                       "content_type":  "application/json"
+                   },
+    "payload":  "{\"id\":\"6753a3dd-f4ad-4217-b21a-720023903fb7\",\"versao\":1,\"lancamentoId\":\"694788fd-3d90-499a-848f-f8c6565601bd\",\"registradoEm\":1797222501.564785000,\"dataReferencia\":[2026,12,14],\"tipo\":\"DEBITO\",\"valorCentavos\":2000}",
+    "payload_encoding":  "string"
+}

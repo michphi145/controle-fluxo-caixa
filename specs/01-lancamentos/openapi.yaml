@@ -2,9 +2,10 @@ openapi: 3.0.3
 info:
   title: Controle de Caixa - Lançamentos
   version: 1.0.0
-  description: Registro e listagem de lançamentos do MVP local. Ver spec.md nesta pasta.
+  description: Registro, listagem e estorno de lançamentos. O estorno entra no próximo incremento, e o contrato já o registra. Ver spec.md nesta pasta.
 servers:
   - url: http://localhost:8080
+    description: Ambiente local, direto no serviço ou pela borda Nginx
 security:
   - httpBasic: []
 components:
@@ -12,7 +13,7 @@ components:
     httpBasic:
       type: http
       scheme: basic
-      description: Contas de aplicação do MVP local (RF11 e RNF9). `operador` registra e lista; `consulta` apenas lista.
+      description: "Contas do MVP local (RF11, RNF9). `operador` registra e lista. `consulta` apenas lista. Quem estorna é definido no incremento de estorno."
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
@@ -39,6 +40,14 @@ components:
       schema:
         type: string
         format: date
+    LancamentoId:
+      name: id
+      in: path
+      required: true
+      description: ID do lançamento original.
+      schema:
+        type: string
+        format: uuid
   schemas:
     TipoLancamento:
       type: string
@@ -64,7 +73,7 @@ components:
           description: Dia de São Paulo. Aceito de D−1 a D (DC2).
     Lancamento:
       type: object
-      required: [id, tipo, descricao, valorCentavos, dataReferencia, registradoEm]
+      required: [id, tipo, descricao, valorCentavos, dataReferencia, registradoEm, registradoPor]
       properties:
         id:
           type: string
@@ -82,9 +91,13 @@ components:
         registradoEm:
           type: string
           format: date-time
+        registradoPor:
+          type: string
+          description: Conta autenticada que registrou o lançamento (conta de auditoria da chave de idempotência).
+          example: operador
     Problema:
       type: object
-      description: Formato ProblemDetail (RFC 9457). O campo `type` identifica o erro.
+      description: "Formato ProblemDetail (RFC 9457). O campo `type` identifica o erro. Tipo `about:blank` (RFC 9457): erro genérico do framework, como JSON malformado ou falha de conversão. Tipos deste contrato: `urn:caixa:problema:chave-idempotencia-invalida`, `urn:caixa:problema:conflito-de-idempotencia`, `urn:caixa:problema:data-fora-da-janela`, `urn:caixa:problema:periodo-invalido`, `urn:caixa:problema:parametro-invalido`."
       properties:
         type:
           type: string
@@ -100,38 +113,11 @@ components:
     Nao401:
       description: Sem credencial ou com senha inválida.
     Proibido403:
-      description: Conta sem permissão para a operação.
+      description: Conta autenticada sem permissão para a operação.
 paths:
-  /api/v1/lancamentos/exportacao.csv:
-    get:
-      summary: Exporta o movimento líquido diário e os lançamentos detalhados do período em CSV (RF13, QA9)
-      parameters:
-        - name: inicio
-          in: query
-          required: true
-          schema: { type: string, format: date }
-        - name: fim
-          in: query
-          required: true
-          schema: { type: string, format: date }
-      responses:
-        '200':
-          description: >-
-            CSV separado por ponto e vírgula, com as colunas tipo_registro, data_referencia, id_lancamento,
-            tipo_lancamento, descricao, valor_centavos, creditos_centavos, debitos_centavos e movimento_liquido_centavos. tipo_registro
-            é consolidado (total da data, com zero para datas sem movimento) ou detalhe (lançamento).
-          content:
-            text/csv:
-              schema: { type: string }
-        '400':
-          description: Período inválido (inicio posterior a fim).
-        '401':
-          description: Credencial ausente ou inválida.
-        '403':
-          description: Conta sem permissão de leitura.
   /api/v1/lancamentos:
     post:
-      summary: Registrar um lançamento
+      summary: Registrar um lançamento (RF1, RF2)
       description: >
         Grava a chave de idempotência, o lançamento e o evento da outbox na mesma transação.
         A resposta `201` só é enviada depois do commit.
@@ -153,7 +139,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Lancamento'
         '400':
-          description: Chave ausente, em branco, com mais de 128 caracteres, ou corpo inválido.
+          description: >
+            Chave ausente, em branco ou com mais de 128 caracteres (`urn:caixa:problema:chave-idempotencia-invalida`),
+            ou corpo inválido (`about:blank`, erro genérico do framework).
           content:
             application/problem+json:
               schema:
@@ -171,7 +159,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problema'
     get:
-      summary: Listar lançamentos por período
+      summary: Listar lançamentos por período (RF3)
       parameters:
         - $ref: '#/components/parameters/Inicio'
         - $ref: '#/components/parameters/Fim'
@@ -195,3 +183,37 @@ paths:
                 $ref: '#/components/schemas/Problema'
         '401':
           $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'
+  /api/v1/lancamentos/{id}/estornos:
+    post:
+      summary: Estornar um lançamento (RF4, RN2). Próximo incremento
+      description: >
+        Registra o estorno integral como lançamento vinculado ao original, com efeito oposto na data
+        de referência, que é o dia do registro do estorno pelo calendário de São Paulo (RN3). A rota não recebe data. Não existe estorno repetido para o mesmo lançamento. Os códigos de erro abaixo
+        são propostos e ainda dependem do incremento de estorno.
+      parameters:
+        - $ref: '#/components/parameters/LancamentoId'
+      responses:
+        '201':
+          description: Estorno criado. O corpo é o lançamento de estorno.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lancamento'
+        '401':
+          $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'
+        '404':
+          description: Lançamento não encontrado. Código a confirmar no incremento de estorno.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '409':
+          description: Lançamento já estornado (`urn:caixa:problema:estorno-repetido`, proposto).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'

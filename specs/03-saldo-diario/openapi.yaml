@@ -1,81 +1,54 @@
 openapi: 3.0.3
 info:
-  title: Saldo diário
+  title: Controle de Caixa - Movimento diário
   version: 1.0.0
-  description: Consulta do saldo diário por data e por intervalo (spec 03). Valores em centavos inteiros.
+  description: "Consulta do movimento líquido diário por data e por intervalo (RF8, RF12). Valores em centavos inteiros. A rota `/api/v1/saldos-diarios` foi substituída sem rota de compatibilidade. Ver spec.md nesta pasta."
 servers:
   - url: http://127.0.0.1:8082
     description: Ambiente local, somente loopback
-paths:
-  /api/v1/saldos-diarios/{data}:
-    get:
-      summary: Saldo de uma data (S6)
-      parameters:
-        - name: data
-          in: path
-          required: true
-          schema:
-            type: string
-            format: date
-            example: "2026-12-08"
-      responses:
-        "200":
-          description: Saldo da data, mesmo que não haja movimentação nela
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SaldoDia"
-        "400":
-          $ref: "#/components/responses/ProblemaValidacao"
-        "401":
-          $ref: "#/components/responses/SemCredencial"
-        "403":
-          description: Credencial sem permissão para consultar
-  /api/v1/saldos-diarios:
-    get:
-      summary: Saldos de um intervalo de datas (S7 e S8)
-      parameters:
-        - name: inicio
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date
-        - name: fim
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date
-          description: Inclusivo. O intervalo não pode passar de 366 dias.
-      responses:
-        "200":
-          description: Um item por data do intervalo, em ordem crescente
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/SaldoDia"
-        "400":
-          $ref: "#/components/responses/ProblemaValidacao"
-        "401":
-          $ref: "#/components/responses/SemCredencial"
-        "403":
-          description: Credencial sem permissão para consultar
+security:
+  - httpBasic: []
 components:
+  securitySchemes:
+    httpBasic:
+      type: http
+      scheme: basic
+      description: "Contas `operador` e `consulta`. Ambas consultam. Nenhuma das duas registra."
+  parameters:
+    Data:
+      name: data
+      in: path
+      required: true
+      description: Dia de São Paulo, no formato AAAA-MM-DD.
+      schema:
+        type: string
+        format: date
+        example: "2026-12-08"
+    Inicio:
+      name: inicio
+      in: query
+      required: true
+      description: Primeiro dia do intervalo, inclusive.
+      schema:
+        type: string
+        format: date
+    Fim:
+      name: fim
+      in: query
+      required: true
+      description: "Último dia do intervalo, inclusive. Suposição: o intervalo tem no máximo 366 dias, contando as duas datas (`fim − inicio + 1 ≤ 366`)."
+      schema:
+        type: string
+        format: date
   schemas:
-    SaldoDia:
+    MovimentoDiario:
       type: object
-      required: [data, aberturaCentavos, creditosCentavos, debitosCentavos, fechamentoCentavos]
+      description: Movimento líquido de uma data. Uma data sem movimentação tem todos os valores em zero (RF7).
+      required: [data, creditosCentavos, debitosCentavos, movimentoLiquidoCentavos]
       properties:
         data:
           type: string
           format: date
-        aberturaCentavos:
-          type: integer
-          format: int64
-          description: Fechamento do dia anterior, ou zero na primeira data (P3)
         creditosCentavos:
           type: integer
           format: int64
@@ -84,22 +57,75 @@ components:
           type: integer
           format: int64
           minimum: 0
-        fechamentoCentavos:
+        movimentoLiquidoCentavos:
           type: integer
           format: int64
-          description: Abertura mais créditos menos débitos da data
+          description: Créditos menos débitos da data. Pode ser negativo.
+    Problema:
+      type: object
+      description: "Formato ProblemDetail (RFC 9457). Tipos deste contrato: `urn:caixa:problema:periodo-invalido` e `urn:caixa:problema:parametro-invalido`."
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
   responses:
-    ProblemaValidacao:
-      description: Parâmetro inválido, com ProblemDetail (RFC 9457)
-      content:
-        application/problem+json:
-          schema:
-            type: object
-            properties:
-              type:
-                type: string
-                enum:
-                  - urn:caixa:problema:periodo-invalido
-                  - urn:caixa:problema:parametro-invalido
-    SemCredencial:
-      description: Credencial ausente ou inválida
+    Nao401:
+      description: Credencial ausente ou inválida.
+    Proibido403:
+      description: Credencial válida sem permissão para a operação.
+paths:
+  /api/v1/movimentos-diarios/{data}:
+    get:
+      summary: Movimento de uma data (RF8)
+      parameters:
+        - $ref: '#/components/parameters/Data'
+      responses:
+        '200':
+          description: Movimento da data, mesmo que não haja lançamentos nela.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovimentoDiario'
+        '400':
+          description: Data mal formada (`urn:caixa:problema:parametro-invalido`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '401':
+          $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'
+  /api/v1/movimentos-diarios:
+    get:
+      summary: Movimentos de um intervalo de datas (RF12)
+      parameters:
+        - $ref: '#/components/parameters/Inicio'
+        - $ref: '#/components/parameters/Fim'
+      responses:
+        '200':
+          description: Um item por data do intervalo, em ordem crescente, incluindo datas sem movimentação (RF7).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MovimentoDiario'
+        '400':
+          description: >
+            `inicio` posterior a `fim`, ou intervalo acima de 366 dias (`urn:caixa:problema:periodo-invalido`).
+            Parâmetro mal formado (`urn:caixa:problema:parametro-invalido`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '401':
+          $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'

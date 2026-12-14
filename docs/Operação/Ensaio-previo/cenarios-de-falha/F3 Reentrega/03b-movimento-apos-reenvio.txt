@@ -1,6 +1,0 @@
-﻿
-data       creditosCentavos debitosCentavos movimentoLiquidoCentavos
-----       ---------------- --------------- ------------------------
-2026-12-13            10000            4000                     6000
-
-

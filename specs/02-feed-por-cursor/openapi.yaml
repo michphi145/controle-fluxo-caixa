@@ -3,6 +3,7 @@ info:
   title: Controle de Caixa - Feed interno de lançamentos
   version: 1.0.0
   description: >
+    **Histórico: alternativa validada, não adotada e removida do código (ADR2). O papel SALDO e a conta `saldo` não existem no MVP1 (ADR6). Não implementar.**
     Feed por cursor de movimentações, usado pelo Saldo diário (spec 02). Rota interna: a borda Nginx
     recusa `/api/interna` com 403 (QA8). Ver spec.md nesta pasta.
 servers:
@@ -14,7 +15,7 @@ components:
     httpBasic:
       type: http
       scheme: basic
-      description: Somente a conta `saldo` (role SALDO) acessa o feed.
+      description: Somente a conta `saldo` (role SALDO) acessaria o feed, se a alternativa fosse adotada.
   parameters:
     Apos:
       name: apos

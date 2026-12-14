@@ -1,0 +1,12 @@
+﻿tipo_registro;data_referencia;id_lancamento;tipo_lancamento;descricao;valor_centavos;creditos_centavos;debitos_centavos;movimento_liquido_centavos
+consolidado;2026-12-10;;;;;0;0;0
+consolidado;2026-12-11;;;;;0;0;0
+consolidado;2026-12-12;;;;;0;0;0
+consolidado;2026-12-13;;;;;10000;0;10000
+detalhe;2026-12-13;bed2ff65-4396-467e-a891-b5136e1ed357;CREDITO;QA6 retroatividade ontem oficial;10000;;;
+consolidado;2026-12-14;;;;;2500;7000;-4500
+detalhe;2026-12-14;85eba593-8be7-47d3-8dc3-7cc1ff674e61;DEBITO;F1 queda RabbitMQ oficial;4000;;;
+detalhe;2026-12-14;2c9f1466-00bc-455d-b06c-f5ca7ce15836;CREDITO;F2 queda do consumidor oficial;2500;;;
+detalhe;2026-12-14;694788fd-3d90-499a-848f-f8c6565601bd;DEBITO;F3 reentrega oficial;2000;;;
+detalhe;2026-12-14;35b16562-bd37-4245-b5d6-53e361483e95;DEBITO;F4 falha persistente oficial;1000;;;
+

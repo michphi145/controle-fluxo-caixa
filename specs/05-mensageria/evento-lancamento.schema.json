@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evento-lancamento-registrado.v1",
+  "title": "EventoLancamentoRegistrado",
+  "description": "Evento publicado pela outbox de Lançamentos e consumido pela Consolidação. Contrato v1.",
+  "type": "object",
+  "required": [
+    "id",
+    "versao",
+    "lancamentoId",
+    "registradoEm",
+    "dataReferencia",
+    "tipo",
+    "valorCentavos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID estável do evento. É o id da outbox e a chave de efeito único do consumidor."
+    },
+    "versao": {
+      "type": "integer",
+      "const": 1,
+      "description": "Versão do contrato."
+    },
+    "lancamentoId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID do lançamento de origem."
+    },
+    "registradoEm": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante do registro do lançamento, em UTC. Igual nas retentativas e reentregas. Base da medição de atraso da spec 04. Não é o dia contábil."
+    },
+    "dataReferencia": {
+      "type": "string",
+      "format": "date",
+      "description": "Dia de São Paulo afetado pelo movimento."
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "CREDITO",
+        "DEBITO"
+      ]
+    },
+    "valorCentavos": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "description": "Valor em centavos, sempre positivo."
+    }
+  }
+}

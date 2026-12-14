@@ -19,13 +19,19 @@ public class LancamentoRepository {
 
     private static final String COLUNAS = "id, tipo, descricao, valor_centavos, data_referencia, registrado_em";
 
+    /** Leitura: a conta que registrou vem da chave de idempotência, ligada ao lançamento. */
+    private static final String SELECIONADAS = "l.id, l.tipo, l.descricao, l.valor_centavos, "
+            + "l.data_referencia, l.registrado_em, i.conta AS registrado_por";
+    private static final String ORIGEM = "FROM lancamento l LEFT JOIN idempotencia i ON i.lancamento_id = l.id";
+
     private static final RowMapper<Lancamento> LINHA = (rs, numero) -> new Lancamento(
             rs.getObject("id", UUID.class),
             TipoLancamento.valueOf(rs.getString("tipo")),
             rs.getString("descricao"),
             rs.getLong("valor_centavos"),
             rs.getObject("data_referencia", LocalDate.class),
-            rs.getTimestamp("registrado_em").toInstant());
+            rs.getTimestamp("registrado_em").toInstant(),
+            rs.getString("registrado_por"));
 
     private final JdbcTemplate jdbc;
 
@@ -45,14 +51,14 @@ public class LancamentoRepository {
 
     public Optional<Lancamento> buscarPorId(UUID id) {
         List<Lancamento> achados = jdbc.query(
-                "SELECT " + COLUNAS + " FROM lancamento WHERE id = ?", LINHA, id);
+                "SELECT " + SELECIONADAS + " " + ORIGEM + " WHERE l.id = ?", LINHA, id);
         return achados.stream().findFirst();
     }
 
     public List<Lancamento> listar(LocalDate inicio, LocalDate fim) {
         return jdbc.query(
-                "SELECT " + COLUNAS + " FROM lancamento WHERE data_referencia BETWEEN ? AND ? "
-                        + "ORDER BY registrado_em, id",
+                "SELECT " + SELECIONADAS + " " + ORIGEM + " WHERE l.data_referencia BETWEEN ? AND ? "
+                        + "ORDER BY l.registrado_em, l.id",
                 LINHA, Date.valueOf(inicio), Date.valueOf(fim));
     }
 }

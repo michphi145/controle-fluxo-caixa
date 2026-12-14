@@ -109,6 +109,20 @@ class LancamentosTest {
     }
 
     @Test
+    void lancamentoRegistraQuemRegistrouNaRespostaEPelaListagem() throws Exception {
+        registrarComoOperador("chave-autor", corpo("Venda", 10000, HOJE))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.registradoPor").value("operador"));
+
+        mvc.perform(get("/api/v1/lancamentos")
+                        .param("inicio", HOJE.minusDays(1).toString())
+                        .param("fim", HOJE.toString())
+                        .with(httpBasic("operador", "operador-local")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].registradoPor").value("operador"));
+    }
+
+    @Test
     void falhaNaOutboxDesfazLancamentoEChave() {
         doThrow(new IllegalStateException("falha simulada na outbox")).when(outbox).inserir(any());
 

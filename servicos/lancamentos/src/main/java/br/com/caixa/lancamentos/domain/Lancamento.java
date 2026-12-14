@@ -10,5 +10,6 @@ public record Lancamento(
         String descricao,
         long valorCentavos,
         LocalDate dataReferencia,
-        Instant registradoEm) {
+        Instant registradoEm,
+        String registradoPor) {
 }

@@ -1,0 +1,30 @@
+flowchart TB
+    %% DOMÍNIO CORE
+    subgraph CORE ["🏛️ Domínio Core: Controle de Caixa"]
+        direction LR
+        Cn01["<b>Cn-01 · Controlar Lançamentos</b><br/>────────────────────<br/>🟢 <b>AS-IS:</b> Sem rastreabilidade<br/>🔵 <b>TO-BE:</b> Registrar e consultar com rastreabilidade"]
+        Cn02["<b>Cn-02 · Consolidar Saldo Diário</b><br/>────────────────────<br/>🟢 <b>AS-IS:</b> Sem visão consolidada<br/>🔵 <b>TO-BE:</b> Calcular e disponibilizar saldo"]
+        
+        Cn01 ==>|"Fornece dados"| Cn02
+    end
+
+    %% CAPACIDADES DE SUPORTE
+    subgraph SUP ["🛡️ Capacidades de Suporte (Transversais)"]
+        direction LR
+        Csn01["<b>Csn-01 · Segurança</b><br/>Autenticação, autorização<br/>e criptografia"]
+        Csn02["<b>Csn-02 · Auditoria</b><br/>Rastreabilidade e trilha<br/>de auditoria"]
+        Csn03["<b>Csn-03 · Disponibilidade e Resiliência</b><br/>Garantia de operação<br/>e recuperação"]
+    end
+
+    %% CONEXÃO ESTRUTURAL ENTRE CAMADAS
+    SUP -.->|"Sustenta e protege"| CORE
+
+    %% ESTILOS
+    style CORE fill:#f4f9f4,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    style SUP fill:#fffdf5,stroke:#b7791f,stroke-width:1.5px,stroke-dasharray: 5 5,color:#744210
+
+    classDef cn fill:#ffffff,stroke:#2e7d32,stroke-width:2px,color:#1a202c,rx:8,ry:8;
+    classDef csn fill:#ffffff,stroke:#d69e2e,stroke-width:1.5px,color:#1a202c,rx:8,ry:8;
+
+    class Cn01,Cn02 cn;
+    class Csn01,Csn02,Csn03 csn;

@@ -1,0 +1,60 @@
+flowchart LR
+    %% PILAR TRANSVERSAL (À ESQUERDA)
+    subgraph SUPORTE["🛡️ Capacidades de Suporte & RNFs"]
+        direction TB
+
+        subgraph CSN01["Csn-01 · Segurança"]
+            direction TB
+            RNF04["RNF-04 · Autenticação e autorização"]
+            RNF05["RNF-05 · Criptografia (TLS e repouso)"]
+        end
+
+        subgraph CSN02["Csn-02 · Auditoria"]
+            direction TB
+            RNF06["RNF-06 · Trilha de auditoria"]
+        end
+
+        subgraph CSN03["Csn-03 · Alta Disponibilidade"]
+            direction TB
+            RNF01["RNF-01 · Lançamentos independentes"]
+            RNF02["RNF-02 · Suportar 50 req/s"]
+            RNF03["RNF-03 · Máximo 5% de falhas"]
+        end
+    end
+
+    %% DOMÍNIO CORE (À DIREITA)
+    subgraph CORE["💼 Domínio Core · Controle de Caixa"]
+        direction TB
+
+        subgraph CN01["🏛️ Cn-01 · Controlar Lançamentos"]
+            direction TB
+            RF01["RF-01 · Registrar lançamentos"]
+            RF02["RF-02 · Consultar por período"]
+        end
+
+        subgraph CN02["🏛️ Cn-02 · Consolidar Movimento Líquido"]
+            direction TB
+            RF03["RF-03 · Calcular movimento diário"]
+            RF04["RF-04 · Exportar CSV"]
+        end
+    end
+
+    %% SUSTENTAÇÃO HORIZONTAL (ÚNICA SETA ENTRE BLOCOS)
+    SUPORTE ==>|"dá suporte técnico<br/>e operacional"| CORE
+
+    %% ESTILOS
+    style CORE fill:#f8fafc,stroke:#1d4ed8,stroke-width:2px
+    style SUPORTE fill:#fffbeb,stroke:#d97706,stroke-width:2px,stroke-dasharray: 5 5
+
+    style CN01 fill:#dbeafe,stroke:#1d4ed8,stroke-width:1.5px,color:#1e3a8a
+    style CN02 fill:#dbeafe,stroke:#1d4ed8,stroke-width:1.5px,color:#1e3a8a
+
+    style CSN01 fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#78350f
+    style CSN02 fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#78350f
+    style CSN03 fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#78350f
+
+    classDef rf fill:#dcfce7,stroke:#15803d,color:#14532d,rx:4,ry:4;
+    classDef rnf fill:#ffffff,stroke:#d97706,color:#78350f,rx:4,ry:4;
+
+    class RF01,RF02,RF03,RF04 rf;
+    class RNF01,RNF02,RNF03,RNF04,RNF05,RNF06 rnf;
