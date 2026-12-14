@@ -125,12 +125,7 @@ O arquivo usa ponto e vírgula como separador e codificação UTF-8.
 
 **Serviço de Lançamentos. Rotas internas para Saldo diário**
 
-```http
-GET /api/interna/v1/lancamentos/feed
-GET /api/interna/v1/lancamentos/recorte
-```
-
-O feed retorna `200 OK` com as movimentações posteriores à posição `apos`, em ordem crescente, até o máximo indicado em `limite`. Uma lista vazia indica que não há novas movimentações para aquela posição. A rota de recorte retorna `200 OK` com o ponto de corte e os lançamentos oficiais **do mesmo recorte consistente**. O Saldo diário usa a resposta para reconstrução após concluir a leitura.
+Não há rotas internas de Lançamentos para o Saldo diário no MVP. O canal de entrega escolhido é o RabbitMQ. O feed por cursor e a rota de recorte foram analisados como alternativas e não foram adotados.
 
 **Serviço de Saldo diário. Rotas de consulta**
 
