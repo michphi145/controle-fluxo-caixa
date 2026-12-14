@@ -42,6 +42,51 @@ mvn spring-boot:run
 
 A aplicação sobe em `http://localhost:8080`. O Flyway aplica as migrações V1 (lançamento e outbox) e V2 (idempotência) na primeira execução.
 
+## Subir o publicador e o Saldo diário (MVP1)
+
+A entrega das movimentações ao Saldo passa por dois processos além da API de Lançamentos:
+
+1. **Publicador da outbox.** É o mesmo JAR de Lançamentos, com o perfil `publicador` e sem servidor HTTP. Sem ele, os eventos ficam na outbox e o Saldo não recebe nada.
+2. **Saldo diário.** Consome a fila `consolidacao.movimentacoes` e atualiza o movimento diário. Sobe em `http://localhost:8082`.
+
+Antes de subir os processos, carregue os segredos com `scripts/definir-segredos.ps1`. Como esses processos herdam as variáveis do terminal, use a mesma janela do PowerShell.
+
+Habilite o plugin de gestão do RabbitMQ. Ele é perdido quando o container é recriado, então repita o comando nesse caso:
+
+```bash
+docker compose exec rabbitmq rabbitmq-plugins enable rabbitmq_management
+```
+
+Suba o publicador e o Saldo, no PowerShell:
+
+```powershell
+$publicador = Start-Process java -ArgumentList "-jar","servicos\lancamentos\target\lancamentos-0.1.0.jar","--spring.profiles.active=publicador" -PassThru
+$saldo = Start-Process java -ArgumentList "-jar","servicos\saldo-diario\target\saldo-diario-0.1.0.jar" -PassThru
+"Publicador: $($publicador.Id)  Saldo: $($saldo.Id)"
+```
+
+Guarde os dois PIDs. Eles são necessários para parar os processos depois.
+
+Antes de consultar o Saldo, confirme que a outbox foi esvaziada pelo publicador. O resultado esperado é `0`:
+
+```bash
+docker compose exec postgres-lancamentos psql -U lancamentos -d lancamentos -c "SELECT count(*) AS pendentes FROM evento_outbox WHERE publicado_em IS NULL;"
+```
+
+Para confirmar que a fila foi consumida, rode:
+
+```bash
+docker compose exec rabbitmq rabbitmqctl list_queues name messages consumers
+```
+
+A fila `consolidacao.movimentacoes` deve ter `0` mensagens e `1` consumidor. Uma fila vazia com consumidor só mostra que nada está pendente na fila, e não prova que o Saldo aplicou tudo. Para isso, a verificação da outbox é a referência.
+
+Para parar os processos, use somente os PIDs guardados acima:
+
+```powershell
+Stop-Process -Id $publicador.Id,$saldo.Id
+```
+
 ## Contas locais
 
 | Conta | Senha padrão | Permissões |
