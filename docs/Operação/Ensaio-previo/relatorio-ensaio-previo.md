@@ -24,7 +24,7 @@ Pasta: `docs\Operação\Ensaio-previo`. A rodada oficial será em `docs\Operaç�
 | F2 — queda do consumidor | Mensagem aguardando; aplicada uma vez depois da retomada | Líquido 8500 após retomada. |
 | F3 — reentrega | Reenvio roteado; saldo sem alteração (6000) | Limitação: sem log de consumo do momento do reenvio; captura de fila do momento não feita. |
 | F4 — falha persistente e DLQ | Mensagem na DLQ; reenvio após correção | Líquido 8500 durante a falha; 7500 depois do reenvio. Log confirma a falha do evento db4dd110. |
-| QA3 — consulta no pico (preliminar) | 14966 de 15001 corretas (99,76%); p95 de 111,68 ms | 34 timeouts de 2 s (0,22%), causa não confirmada; medição oficial no MVP2. |
+| QA3 — consulta no pico (preliminar) | 14967 de 15001 sem falha (99,77%); p95 de 111,68 ms | 34 timeouts de 2 s (0,23%), causa não confirmada; medição oficial no MVP2. |
 
 ## Limitações
 
