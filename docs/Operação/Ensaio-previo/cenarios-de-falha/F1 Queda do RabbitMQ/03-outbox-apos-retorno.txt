@@ -1,0 +1,5 @@
+﻿ publicado_em | tentativas |                                            ultimo_erro                                            
+--------------+------------+---------------------------------------------------------------------------------------------------
+              |          4 | Broker indispon├¡vel ou sem confirma├º├úo: java.net.ConnectException: Connection refused: getsockopt
+(1 row)
+

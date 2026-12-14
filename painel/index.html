@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Caixa — Painel de Demonstração & Arquitetura (C4)</title>
+  <style>
+    :root {
+      --bg-main: #090b10;
+      --bg-sidebar: #0d1017;
+      --bg-card: #11151f;
+      --bg-card-elevated: #161b28;
+      --bg-input: #0b0e15;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-violet: #7c3aed;
+      --accent-violet-hover: #6d28d9;
+      --accent-violet-soft: rgba(124, 58, 237, 0.16);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-sky: #38bdf8;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.presentation-mode .sidebar,
+    body.presentation-mode .runner-panel,
+    body.presentation-mode .group-toolbar {
+      display: none !important;
+    }
+
+    body.presentation-mode .main-wrapper {
+      margin-left: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 244px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .brand-info h1 { font-size: 13.5px; font-weight: 700; }
+    .brand-info span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+
+    .nav-btn.active {
+      background: var(--accent-violet-soft);
+      border-color: rgba(124, 58, 237, 0.35);
+      color: #ddd6fe;
+    }
+
+    .sidebar-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    .dot.online { background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald); }
+    .dot.offline { background: var(--accent-rose); box-shadow: 0 0 8px var(--accent-rose); }
+    .dot.warn { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+    /* Main Wrapper & Topbar */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 244px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 60px;
+      background: rgba(13, 16, 23, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+
+    .status-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .pill.ok { background: var(--accent-emerald-soft); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+    .pill.err { background: var(--accent-rose-soft); border-color: rgba(244, 63, 94, 0.3); color: #fda4af; }
+    .pill.warn { background: var(--accent-amber-soft); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+    .pill.mono { font-family: var(--font-mono); font-size: 11px; }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: #1e2536; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-violet);
+      border-color: #8b5cf6;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-violet-hover); }
+
+    .btn-sm { font-size: 11px; padding: 5px 10px; }
+
+    .btn-run-scenario {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-run-scenario:hover {
+      background: var(--accent-violet-soft);
+      border-color: rgba(124, 58, 237, 0.45);
+      color: #ede9fe;
+    }
+
+    .content {
+      padding: 20px 24px 44px;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    /* Bloco de Controle de Execução */
+    .runner-top-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .runner-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .runner-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .password-box {
+      margin-top: 14px;
+      max-width: 360px;
+    }
+
+    .password-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .password-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px 8px 2px 12px;
+    }
+
+    .password-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 4px;
+      outline: none;
+    }
+
+    .eye-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 14px;
+    }
+
+    .eye-btn:hover { color: var(--text-primary); }
+
+    .runner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .info-callout {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3.5px solid var(--accent-violet);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Seletor Agrupado de Cenários */
+    .group-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .group-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-controls label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    select.grouped-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      min-width: 280px;
+    }
+
+    select.grouped-select:focus { border-color: var(--accent-violet); }
+
+    select.grouped-select optgroup {
+      background: var(--bg-card);
+      color: #c4b5fd;
+      font-weight: 700;
+    }
+
+    select.grouped-select option {
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+
+    /* Diagrama C4 Amplificado */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-top h3 { font-size: 16px; font-weight: 700; }
+    .card-top span { font-size: 12px; color: var(--text-secondary); display: block; }
+
+    .diagram-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .c4-switcher {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .c4-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .c4-tab.active {
+      background: var(--accent-violet);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .diagram-canvas {
+      background-color: #0b0e14;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    .diagram-canvas svg {
+      width: 100%;
+      min-width: 1020px;
+      min-height: 360px;
+      height: auto;
+      display: block;
+      transition: min-height 0.2s ease;
+    }
+
+    .diagram-canvas.expanded svg {
+      min-height: 480px;
+    }
+
+    /* Grid de Cenários */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .status-tag.pass {
+      background: var(--accent-emerald-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .status-tag.fail {
+      background: var(--accent-rose-soft);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .status-tag.pending {
+      background: var(--accent-amber-soft);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .io-block { margin-bottom: 10px; }
+
+    .io-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .io-value { font-size: 12.5px; color: var(--text-secondary); }
+
+    .io-value.mono {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    /* Banco & Erros lado a lado */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-emerald { background: var(--accent-emerald-soft); color: #6ee7b7; }
+    .badge-rose { background: var(--accent-rose-soft); color: #fda4af; }
+    .badge-muted { background: var(--bg-card-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+
+    .sql-console {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cbd5e1;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .json-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    .secondary-section {
+      scroll-margin-top: 76px;
+    }
+
+    @media (max-width: 1140px) {
+      .runner-top-row { grid-template-columns: 1fr; }
+      .scenarios-grid { grid-template-columns: repeat(2, 1fr); }
+      .bottom-split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .scenarios-grid { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main-wrapper { margin-left: 0; }
+      select.grouped-select { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">CC</div>
+        <div class="brand-info">
+          <h1>Controle de Caixa</h1>
+          <span>Validação & Arquitetura</span>
+        </div>
+      </div>
+
+      <button class="nav-btn active" data-nav="visao-geral" onclick="scrollToTarget('visao-geral', this)">
+        <span>◉</span> Visão geral & Cenários
+      </button>
+      <button class="nav-btn" data-nav="c4Section" onclick="scrollToTarget('c4Section', this)">
+        <span>🗺</span> Diagrama C4
+      </button>
+      <button class="nav-btn" data-nav="evidenceSection" onclick="scrollToTarget('evidenceSection', this)">
+        <span>🗄</span> Banco & Erros
+      </button>
+      <button class="nav-btn" data-nav="relatorio" onclick="scrollToTarget('relatorio', this)">
+        <span>📄</span> Relatório Surefire
+      </button>
+      <button class="nav-btn" data-nav="carga" onclick="scrollToTarget('carga', this)">
+        <span>📈</span> Teste de Carga (Não é QA3)
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="dot" id="sidebarDot"></span>
+      <span>Borda Nginx: 127.0.0.1:8081</span>
+    </div>
+  </aside>
+
+  <div class="main-wrapper" id="visao-geral">
+    <header class="topbar">
+      <div class="status-pills">
+        <span class="pill" id="pillNginx">
+          <span class="dot" id="dotNginx"></span>
+          <span id="textNginx">Serviço: não verificado</span>
+        </span>
+        <span class="pill" id="pillApi">
+          <span class="dot" id="dotApi"></span>
+          <span id="textApi">API: não verificada</span>
+        </span>
+        <span class="pill mono">127.0.0.1:8081</span>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="togglePresentationMode()">🖥 Modo Apresentação</button>
+        <button class="btn btn-primary" onclick="exportFullSnapshot()">⬇ Exportar Evidências</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Cabeçalho e Controles de Execução -->
+      <section class="card runner-panel">
+        <div class="runner-top-row">
+          <div>
+            <div class="runner-header">
+              <h2>Controle de Caixa: painel de demonstração</h2>
+              <p>Acesso pela borda Nginx em 127.0.0.1:8081. A senha fica só na memória desta página e não é gravada.</p>
+            </div>
+
+            <div class="password-box">
+              <label for="consultPassword">Senha da conta de consulta</label>
+              <div class="password-input-wrap">
+                <input type="password" id="consultPassword" placeholder="Digite a senha da conta de consulta" />
+                <button type="button" class="eye-btn" title="Mostrar ou ocultar senha" onclick="togglePasswordVisibility()">👁</button>
+              </div>
+            </div>
+
+            <div class="runner-actions">
+              <button class="btn btn-primary" onclick="runAllScenarios()">▶ Executar todos os cenários</button>
+              <button class="btn" onclick="clearAllResults()">Limpar resultados</button>
+              <button class="btn" onclick="runScenario('s7')">⚠ Consultar rota não mapeada</button>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            Cada cenário chama a borda e compara o código recebido com o esperado. O cenário 8 confere a projeção do Saldo diário com a listagem do dia, e a conferência é só de leitura. O cenário 9 é <strong>Manual</strong>, porque exige injetar falha e reiniciar o Saldo diário, o que o painel não faz. A conta de consulta não grava nada: a única tentativa de registro é recusada com 403, e a conferência seguinte verifica que a descrição enviada não consta na listagem.
+          </div>
+        </div>
+      </section>
+
+      <!-- Seletor Agrupado de Cenários -->
+      <section class="group-toolbar">
+        <div class="group-controls">
+          <label for="scenarioGroupSelect">Grupo / Cenários:</label>
+          <select id="scenarioGroupSelect" class="grouped-select" onchange="handleGroupChange()">
+            <optgroup label="Segurança e Borda (Fase 1)">
+              <option value="permissoes" selected>Permissões de Acesso (Cenários 1–3)</option>
+              <option value="borda">Proteção de Rotas e Borda (Cenários 4–6)</option>
+              <option value="erros">Rota / Recurso Não Mapeado (Cenário 7)</option>
+            </optgroup>
+            <optgroup label="Evolução Assíncrona (Fase 2)">
+              <option value="fase2">Saldo Diário e Consistência (Cenários 8–9)</option>
+            </optgroup>
+            <optgroup label="Visão Completa">
+              <option value="todos">Ver todos os 9 cenários</option>
+            </optgroup>
+          </select>
+
+          <button class="btn btn-sm btn-primary" onclick="runSelectedGroup()">▶ Executar grupo</button>
+        </div>
+      </section>
+
+      <!-- Grid de Cenários -->
+      <section class="scenarios-grid" id="scenariosGrid"></section>
+
+      <!-- Diagrama C4 Amplificado -->
+      <section class="card secondary-section" id="c4Section">
+        <div class="card-top">
+          <div>
+            <h3>Arquitetura e Fluxo de Requisições — C4 Model</h3>
+            <span id="c4Subtitle">Estado da borda, bloqueios e consultas conforme telemetria executada</span>
+          </div>
+          <div class="diagram-toolbar-right">
+            <button class="btn btn-sm" id="btnExpandDiagram" onclick="toggleExpandDiagram()">⤢ Ampliar diagrama</button>
+            <div class="c4-switcher">
+              <button class="c4-tab" onclick="setC4Level('c1', this)">C1: Contexto</button>
+              <button class="c4-tab active" onclick="setC4Level('c2', this)">C2: Contêineres</button>
+              <button class="c4-tab" onclick="setC4Level('c3', this)">C3: Componentes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-canvas" id="diagramCanvas">
+          <svg id="c4Svg" viewBox="0 0 1200 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+              <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+              </marker>
+              <marker id="m-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              </marker>
+            </defs>
+
+            <!-- C2: CONTÊINERES -->
+            <g id="layer-c2">
+              <rect x="275" y="16" width="365" height="356" rx="14" fill="rgba(255,255,255,0.015)" stroke="#334155" stroke-dasharray="6,6" />
+              <text x="457" y="42" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">BORDA PÚBLICA (Nginx :8081)</text>
+
+              <rect x="675" y="16" width="505" height="356" rx="14" fill="rgba(16,185,129,0.02)" stroke="#334155" stroke-dasharray="6,6" />
+              <text x="927" y="42" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">REDE PRIVADA / BACKEND</text>
+
+              <rect x="20" y="92" width="165" height="94" rx="12" fill="#161b28" stroke="#475569" stroke-width="1.8" />
+              <text x="102" y="130" text-anchor="middle" fill="#f1f5f9" font-size="15" font-weight="700">Cliente Consulta</text>
+              <text x="102" y="153" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace, monospace">HTTPS / Basic Auth</text>
+
+              <line x1="185" y1="139" x2="318" y2="139" stroke="#10b981" stroke-width="2.4" marker-end="url(#m-green)" />
+
+              <rect id="svg-nginx" x="325" y="86" width="265" height="106" rx="12" fill="#161b28" stroke="#64748b" stroke-width="2" />
+              <text x="457" y="124" text-anchor="middle" fill="#f1f5f9" font-size="15.5" font-weight="700">Nginx Reverse Proxy</text>
+              <text id="svg-nginx-sub" x="457" y="148" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace, monospace">127.0.0.1:8081 · Aguardando</text>
+              <text x="457" y="170" text-anchor="middle" fill="#94a3b8" font-size="11.5">Controle de acesso e rotas</text>
+
+              <path d="M 457 192 L 457 234 L 375 234 L 375 256" fill="none" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#m-red)" />
+              <path d="M 457 192 L 457 234 L 542 234 L 542 256" fill="none" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#m-red)" />
+
+              <rect x="295" y="260" width="165" height="76" rx="10" fill="#1a1218" stroke="#881337" stroke-width="1.6" />
+              <text x="377" y="292" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">Bloqueio /actuator</text>
+              <text x="377" y="315" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="ui-monospace, monospace">Esperado: HTTP 403</text>
+
+              <rect x="472" y="260" width="152" height="76" rx="10" fill="#1a1218" stroke="#881337" stroke-width="1.6" />
+              <text x="548" y="292" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">Bloqueio /api/interna</text>
+              <text x="548" y="315" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="ui-monospace, monospace">Esperado: HTTP 403</text>
+
+              <line x1="590" y1="139" x2="698" y2="139" stroke="#10b981" stroke-width="2.4" marker-end="url(#m-green)" />
+              <rect x="604" y="110" width="80" height="22" rx="5" fill="#0b0e14" stroke="#334155" />
+              <text id="svg-route-label" x="644" y="125" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" font-family="ui-monospace, monospace">Sem medição</text>
+
+              <rect id="svg-api" x="705" y="86" width="225" height="106" rx="12" fill="#161b28" stroke="#64748b" stroke-width="2" />
+              <text x="817" y="124" text-anchor="middle" fill="#f1f5f9" font-size="15.5" font-weight="700">API Lançamentos</text>
+              <text id="svg-api-sub" x="817" y="148" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace, monospace">Spring Boot · Não aferido</text>
+              <text x="817" y="170" text-anchor="middle" fill="#94a3b8" font-size="11.5">/api/v1/lancamentos</text>
+
+              <line x1="817" y1="192" x2="817" y2="254" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#m-green)" />
+              <text x="858" y="228" fill="#7dd3fc" font-size="11" font-family="ui-monospace, monospace">JDBC / TCP</text>
+
+              <rect x="705" y="260" width="225" height="76" rx="10" fill="#161b28" stroke="#38bdf8" stroke-width="1.8" />
+              <text x="817" y="292" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Banco Lançamentos</text>
+              <text id="svg-db-sub" x="817" y="315" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-family="ui-monospace, monospace">[PostgreSQL · Aguardando leitura]</text>
+
+              <line x1="930" y1="139" x2="976" y2="139" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#m-amber)" />
+              <rect x="982" y="86" width="176" height="106" rx="12" fill="#161b28" stroke="#78350f" stroke-width="1.6" stroke-dasharray="5,5" />
+              <text x="1070" y="124" text-anchor="middle" fill="#fcd34d" font-size="14.5" font-weight="700">Saldo Diário</text>
+              <text x="1070" y="148" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="ui-monospace, monospace">[Fase 2 · Feed]</text>
+              <text x="1070" y="170" text-anchor="middle" fill="#f59e0b" font-size="11">Pendente de integração</text>
+            </g>
+
+            <!-- C1: CONTEXTO -->
+            <g id="layer-c1" style="display:none;">
+              <rect x="65" y="85" width="265" height="190" rx="14" fill="#161b28" stroke="#38bdf8" stroke-width="1.8" />
+              <text x="197" y="155" text-anchor="middle" fill="#f1f5f9" font-size="17" font-weight="700">Usuários e Consumidores</text>
+              <text x="197" y="185" text-anchor="middle" fill="#94a3b8" font-size="13">Conta de consulta (leitura),</text>
+              <text x="197" y="206" text-anchor="middle" fill="#94a3b8" font-size="13">tentativas de escrita e rotas internas</text>
+
+              <line x1="330" y1="180" x2="450" y2="180" stroke="#10b981" stroke-width="2.4" marker-end="url(#m-green)" />
+
+              <rect x="458" y="65" width="310" height="230" rx="16" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="2.4" />
+              <text x="613" y="145" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Sistema Controle de Caixa</text>
+              <text x="613" y="178" text-anchor="middle" fill="#c4b5fd" font-size="13.5">[Software System · Borda + Core]</text>
+              <text x="613" y="212" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-family="ui-monospace, monospace">Segurança, Isolamento e Integridade</text>
+
+              <line x1="768" y1="180" x2="880" y2="180" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,6" marker-end="url(#m-amber)" />
+
+              <rect x="888" y="85" width="255" height="190" rx="14" fill="#161b28" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,6" />
+              <text x="1015" y="155" text-anchor="middle" fill="#fcd34d" font-size="17" font-weight="700">Saldo Diário (Fase 2)</text>
+              <text x="1015" y="185" text-anchor="middle" fill="#94a3b8" font-size="13">Consumo assíncrono do feed</text>
+              <text x="1015" y="206" text-anchor="middle" fill="#94a3b8" font-size="13">e retomada com idempotência</text>
+            </g>
+
+            <!-- C3: COMPONENTES (NOMES REAIS DO PROJETO) -->
+            <g id="layer-c3" style="display:none;">
+              <rect x="30" y="28" width="1140" height="334" rx="16" fill="rgba(124,58,237,0.03)" stroke="#6d28d9" stroke-dasharray="6,6" />
+              <text x="600" y="56" text-anchor="middle" fill="#c4b5fd" font-size="13.5" font-weight="700">COMPONENTES INTERNOS — BORDA NGINX & API LANÇAMENTOS (C3)</text>
+
+              <rect x="60" y="88" width="245" height="104" rx="12" fill="#161b28" stroke="#10b981" stroke-width="1.8" />
+              <text x="182" y="130" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">Nginx Edge Guard</text>
+              <text x="182" y="155" text-anchor="middle" fill="#94a3b8" font-size="12">Bloqueia /actuator e /api/interna (403)</text>
+
+              <line x1="305" y1="140" x2="345" y2="140" stroke="#10b981" stroke-width="2" marker-end="url(#m-green)" />
+
+              <rect x="352" y="88" width="245" height="104" rx="12" fill="#161b28" stroke="#38bdf8" stroke-width="1.8" />
+              <text x="474" y="130" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">SegurancaConfig</text>
+              <text x="474" y="155" text-anchor="middle" fill="#94a3b8" font-size="12">401 sem credencial · 403 POST / denyAll</text>
+
+              <line x1="597" y1="140" x2="637" y2="140" stroke="#10b981" stroke-width="2" marker-end="url(#m-green)" />
+
+              <rect x="644" y="88" width="245" height="104" rx="12" fill="#161b28" stroke="#8b5cf6" stroke-width="1.8" />
+              <text x="766" y="130" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">Endpoints & Serviço Lançamentos</text>
+              <text x="766" y="155" text-anchor="middle" fill="#94a3b8" font-size="12">GET /api/v1/lancamentos</text>
+
+              <line x1="889" y1="140" x2="929" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#m-green)" />
+
+              <rect x="936" y="88" width="205" height="104" rx="12" fill="#161b28" stroke="#38bdf8" stroke-width="1.8" />
+              <text x="1038" y="130" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">Repositório PostgreSQL</text>
+              <text x="1038" y="155" text-anchor="middle" fill="#7dd3fc" font-size="12">Tabela lancamentos</text>
+
+              <rect x="352" y="226" width="537" height="96" rx="12" fill="#1a1218" stroke="#f43f5e" stroke-width="1.8" />
+              <text x="620" y="266" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">TratadorDeErros</text>
+              <text x="620" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">Rota não mapeada: 403 pelo denyAll em SegurancaConfig (não chega ao 404)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Banco & Tratamento de Erros lado a lado -->
+      <section class="bottom-split secondary-section" id="evidenceSection">
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>Persistência & Banco de Dados</h3>
+              <span>Exibe apenas dados retornados pela API e eventos registrados na sessão</span>
+            </div>
+            <button class="btn btn-sm" onclick="exportDatabaseState()">⬇ Exportar Tabela</button>
+          </div>
+          <div class="sql-console" id="sqlConsole">[Aguardando execução] Nenhuma consulta registrada nesta sessão.</div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Origem</th>
+              </tr>
+            </thead>
+            <tbody id="dbBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>Tratamento de Erros (TratadorDeErros / Borda)</h3>
+              <span>Diagnóstico da última resposta HTTP &gt;= 400 ou erro local observada</span>
+            </div>
+            <button class="btn btn-sm" onclick="exportErrorLogs()">⬇ Exportar Logs de Erro</button>
+          </div>
+          <div class="json-box" id="errorBox">{
+  "status": "aguardando_execucao",
+  "message": "Nenhuma resposta de erro capturada nesta sessão."
+}</div>
+        </div>
+      </section>
+
+      <!-- Seção Relatório Surefire -->
+      <section class="card secondary-section" id="relatorio">
+        <div class="card-top">
+          <div>
+            <h3>Relatório de Testes Automatizados (Surefire XML)</h3>
+            <span>Carregue arquivos TEST-*.xml para consolidar totais e listar falhas/erros</span>
+          </div>
+          <input type="file" id="surefireFiles" accept=".xml" multiple style="font-size:12px; color:#94a3b8;" onchange="handleSurefireFiles(event)" />
+        </div>
+        <div class="json-box" id="surefireSummary">Nenhum relatório XML carregado.</div>
+      </section>
+
+      <!-- Seção Teste de Carga (Não é QA3) -->
+      <section class="card secondary-section" id="carga">
+        <div class="card-top">
+          <div>
+            <h3>Teste de Carga Pontual na Borda (Não é o QA3)</h3>
+            <span>Execução exploratória com limite de concorrência (5) e timeout (4s) — não substitui o QA3</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnStartLoad" onclick="startLoadTest()">▶ Iniciar teste de carga</button>
+        </div>
+        <div class="json-box" id="loadTestOutput">Status: Não aferido. Clique em "Iniciar teste de carga" para medir requisições reais contra a borda.</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const BASE_URL = 'http://127.0.0.1:8081';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeCsvField(value) {
+      const str = String(value ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function getTodaySaoPaulo() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year').value;
+      const m = parts.find(p => p.type === 'month').value;
+      const d = parts.find(p => p.type === 'day').value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function encodeBasicHeader(password) {
+      const bytes = new TextEncoder().encode(`consulta:${password}`);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 1) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return { Authorization: `Basic ${btoa(binary)}` };
+    }
+
+    function getBasicHeaderSafe() {
+      const pass = document.getElementById('consultPassword').value;
+      return encodeBasicHeader(pass);
+    }
+
+    function getDateSaoPauloOffset(diasAtras) {
+      const base = new Date(`${getTodaySaoPaulo()}T12:00:00-03:00`);
+      base.setTime(base.getTime() - diasAtras * 86400000);
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(base);
+    }
+
+    function periodoListagemQuery() {
+      return `?inicio=${getDateSaoPauloOffset(1)}&fim=${getTodaySaoPaulo()}`;
+    }
+
+    const SCENARIOS = [
+      {
+        id: 's1',
+        group: 'permissoes',
+        title: '1. Listagem com senha de consulta',
+        expected: '200 OK com lista de lançamentos da API.',
+        method: 'GET',
+        path: '/api/v1/lancamentos',
+        useAuth: true,
+        expectedCodes: [200],
+        comPeriodo: true
+      },
+      {
+        id: 's2',
+        group: 'permissoes',
+        title: '2. Listagem sem credencial',
+        expected: '401 Unauthorized.',
+        method: 'GET',
+        path: '/api/v1/lancamentos',
+        useAuth: false,
+        expectedCodes: [401],
+        comPeriodo: true
+      },
+      {
+        id: 's3',
+        group: 'permissoes',
+        title: '3. Tentativa de gravação (consulta)',
+        expected: '403 Forbidden (conta de leitura não grava).',
+        method: 'POST',
+        path: '/api/v1/lancamentos',
+        useAuth: true,
+        expectedCodes: [403],
+        getBody: () => ({
+          tipo: 'CREDITO',
+          descricao: 'teste-bloqueio',
+          valorCentavos: 1000,
+          dataReferencia: getTodaySaoPaulo()
+        })
+      },
+      {
+        id: 's4',
+        group: 'borda',
+        title: '4. Conferência de ausência de gravação',
+        expected: '200 OK e descrição "teste-bloqueio" ausente na listagem.',
+        method: 'GET',
+        path: '/api/v1/lancamentos',
+        useAuth: true,
+        expectedCodes: [200],
+        verifyAbsentDescription: 'teste-bloqueio',
+        comPeriodo: true
+      },
+      {
+        id: 's5',
+        group: 'borda',
+        title: '5. Rota /actuator na borda',
+        expected: '403 Forbidden exato.',
+        method: 'GET',
+        path: '/actuator',
+        useAuth: false,
+        expectedCodes: [403]
+      },
+      {
+        id: 's6',
+        group: 'borda',
+        title: '6. Rota /api/interna na borda',
+        expected: '403 Forbidden exato.',
+        method: 'GET',
+        path: '/api/interna',
+        useAuth: false,
+        expectedCodes: [403]
+      },
+      {
+        id: 's7',
+        group: 'erros',
+        title: '7. Rota não mapeada (bloqueada por denyAll)',
+        expected: '403 Forbidden exato (regra denyAll de SegurancaConfig para rotas sem mapeamento).',
+        method: 'GET',
+        path: '/api/v1/lancamentos/item-inexistente',
+        useAuth: true,
+        expectedCodes: [403]
+      },
+      {
+        id: 's8',
+        group: 'fase2',
+        title: '8. Projeção do Saldo confere com os lançamentos (Fase 2)',
+        expected: 'Movimento líquido do dia igual a créditos − débitos, e créditos e débitos iguais aos da listagem do mesmo dia.',
+        useAuth: true,
+        runner: 'saldoConfere'
+      },
+      {
+        id: 's9',
+        group: 'fase2',
+        title: '9. Retomada e idempotência (Fase 2)',
+        expected: 'Execução manual: falha injetada e reinício do Saldo, pelo roteiro docs/05-operacao/03-roteiro-cenarios-painel.md.',
+        manual: true
+      }
+    ];
+
+    const state = {
+      selectedGroup: 'permissoes',
+      edgeOnline: false,
+      apiState: 'unknown', // 'ok' | 'unauthorized' | 'forbidden' | 'offline' | 'unknown'
+      observed: {},
+      errorHistory: [],
+      dbRows: [],
+      loadTestResult: null
+    };
+
+    function getFilteredScenarios() {
+      if (state.selectedGroup === 'todos') return SCENARIOS;
+      return SCENARIOS.filter(sc => sc.group === state.selectedGroup);
+    }
+
+    function handleGroupChange() {
+      state.selectedGroup = document.getElementById('scenarioGroupSelect').value;
+      renderScenarioCards();
+    }
+
+    function renderScenarioCards() {
+      const list = getFilteredScenarios();
+      const grid = document.getElementById('scenariosGrid');
+
+      grid.innerHTML = list.map(sc => {
+        const obs = state.observed[sc.id];
+        let tagClass = 'status-tag';
+        let tagText = 'NÃO EXECUTADO';
+        let obsText = 'Aguardando execução.';
+
+        if (sc.manual) {
+          tagClass = 'status-tag pending';
+          tagText = 'MANUAL';
+          obsText = 'Executado fora do painel, pelo roteiro docs/05-operacao/03-roteiro-cenarios-painel.md.';
+        } else if (sc.pendingPhase2) {
+          tagClass = 'status-tag pending';
+          tagText = 'PENDENTE';
+          obsText = 'Aguardando integração do Saldo Diário (Fase 2).';
+        } else if (obs) {
+          tagClass = obs.ok ? 'status-tag pass' : 'status-tag fail';
+          tagText = sc.unconfirmedRouteStatus
+            ? `OBSERVADO (${obs.status})`
+            : (obs.ok ? `APROVADO (${obs.status})` : `FALHOU (${obs.status})`);
+          obsText = obs.message;
+        }
+
+        return `
+          <div class="scenario-card">
+            <div>
+              <div class="scenario-head">
+                <div class="scenario-title">${escapeHtml(sc.title)}</div>
+                <span class="${tagClass}">${escapeHtml(tagText)}</span>
+              </div>
+              <div class="io-block">
+                <div class="io-label">ESPERADO</div>
+                <div class="io-value">${escapeHtml(sc.expected)}</div>
+              </div>
+              <div class="io-block">
+                <div class="io-label">OBSERVADO</div>
+                <div class="io-value mono">${escapeHtml(obsText)}</div>
+              </div>
+            </div>
+            ${sc.pendingPhase2 || sc.manual ? '' : `
+              <button class="btn-run-scenario" onclick="runScenario('${escapeHtml(sc.id)}')">
+                ▶ Executar cenário
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('consultPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function recordErrorEntry(entry) {
+      state.errorHistory.unshift(entry);
+      document.getElementById('errorBox').textContent = JSON.stringify(entry, null, 2);
+    }
+
+    async function checkHealth() {
+      let edgeOk = false;
+      let apiState = 'offline';
+      let apiMs = null;
+
+      try {
+        const r = await fetch(`${BASE_URL}/painel/index.html`, { cache: 'no-store' });
+        edgeOk = r.ok;
+      } catch (e) {
+        edgeOk = false;
+      }
+
+      let authHeaders = null;
+      try {
+        authHeaders = getBasicHeaderSafe();
+      } catch (encErr) {
+        recordErrorEntry({
+          source: 'checkHealth',
+          type: 'ENCODING_ERROR',
+          message: 'Falha ao codificar credencial em Base64.',
+          detail: encErr.message,
+          timestampUTC: new Date().toISOString()
+        });
+      }
+
+      if (authHeaders) {
+        try {
+          const t0 = performance.now();
+          const r = await fetch(`${BASE_URL}/api/v1/lancamentos${periodoListagemQuery()}`, {
+            headers: authHeaders,
+            cache: 'no-store'
+          });
+          apiMs = Math.max(1, Math.round(performance.now() - t0));
+          if (r.status === 200) apiState = 'ok';
+          else if (r.status === 401) apiState = 'unauthorized';
+          else if (r.status === 403) apiState = 'forbidden';
+          else apiState = `http_${r.status}`;
+        } catch (e) {
+          apiState = 'offline';
+        }
+      }
+
+      state.edgeOnline = edgeOk;
+      state.apiState = apiState;
+
+      const pillNginx = document.getElementById('pillNginx');
+      const dotNginx = document.getElementById('dotNginx');
+      const textNginx = document.getElementById('textNginx');
+      pillNginx.className = 'pill ' + (edgeOk ? 'ok' : 'err');
+      dotNginx.className = 'dot ' + (edgeOk ? 'online' : 'offline');
+      document.getElementById('sidebarDot').className = 'dot ' + (edgeOk ? 'online' : 'offline');
+      textNginx.textContent = edgeOk ? 'Serviço no ar' : 'Serviço indisponível';
+
+      const pillApi = document.getElementById('pillApi');
+      const dotApi = document.getElementById('dotApi');
+      const textApi = document.getElementById('textApi');
+
+      if (apiState === 'ok') {
+        pillApi.className = 'pill ok';
+        dotApi.className = 'dot online';
+        textApi.textContent = `API: respondendo (senha aceita · ${apiMs} ms)`;
+      } else if (apiState === 'unauthorized') {
+        pillApi.className = 'pill warn';
+        dotApi.className = 'dot warn';
+        textApi.textContent = `API: respondendo (senha recusada · ${apiMs} ms)`;
+      } else if (apiState === 'forbidden') {
+        pillApi.className = 'pill warn';
+        dotApi.className = 'dot warn';
+        textApi.textContent = `API: respondendo (403 · ${apiMs} ms)`;
+      } else {
+        pillApi.className = 'pill err';
+        dotApi.className = 'dot offline';
+        textApi.textContent = 'API: sem resposta';
+      }
+
+      document.getElementById('svg-nginx').setAttribute('stroke', edgeOk ? '#10b981' : '#f43f5e');
+      document.getElementById('svg-nginx-sub').textContent = edgeOk ? '127.0.0.1:8081 · Serviço no ar' : '127.0.0.1:8081 · Sem resposta';
+      document.getElementById('svg-nginx-sub').setAttribute('fill', edgeOk ? '#6ee7b7' : '#fda4af');
+
+      const apiHealthy = apiState === 'ok' || apiState === 'unauthorized' || apiState === 'forbidden';
+      document.getElementById('svg-api').setAttribute('stroke', apiHealthy ? '#10b981' : '#f43f5e');
+      document.getElementById('svg-api-sub').textContent = apiHealthy ? `Respondendo (${apiState}) · ${apiMs} ms` : 'Sem resposta';
+      document.getElementById('svg-api-sub').setAttribute('fill', apiHealthy ? '#6ee7b7' : '#fda4af');
+    }
+
+    function formatarCentavos(valor) {
+      return (valor / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Cenário 8: a projeção do Saldo confere com a listagem de lançamentos do dia.
+    // Só leitura: usa a credencial escolhida no painel e não grava nada.
+    async function executarSaldoConfere(sc) {
+      const t0 = performance.now();
+      let headers;
+      try {
+        headers = { ...getBasicHeaderSafe() };
+      } catch (encErr) {
+        state.observed[sc.id] = { ok: false, status: 'ERR_AUTH_ENCODE', ms: 0, message: 'Erro ao codificar credencial em Base64' };
+        renderScenarioCards();
+        return;
+      }
+
+      const hoje = getTodaySaoPaulo();
+      let ok = false;
+      let status = 0;
+      let detalhe = '';
+      let ultimo = null;
+
+      // A projeção é atualizada pelo consumidor da fila, então a conferência tenta até 5 vezes.
+      for (let tentativa = 1; tentativa <= 5 && !ok; tentativa++) {
+        try {
+          const [resSaldo, resListagem] = await Promise.all([
+            fetch(`${BASE_URL}/api/v1/movimentos-diarios/${hoje}`, { headers }),
+            fetch(`${BASE_URL}/api/v1/lancamentos?inicio=${hoje}&fim=${hoje}`, { headers })
+          ]);
+          status = resSaldo.status;
+          if (resSaldo.status !== 200 || resListagem.status !== 200) {
+            detalhe = `Saldo HTTP ${resSaldo.status}, listagem HTTP ${resListagem.status}`;
+            break;
+          }
+          const saldo = await resSaldo.json();
+          const itens = (await resListagem.json()).filter(i => i.dataReferencia === hoje);
+          const creditosListagem = itens.filter(i => i.tipo === 'CREDITO').reduce((s, i) => s + i.valorCentavos, 0);
+          const debitosListagem = itens.filter(i => i.tipo === 'DEBITO').reduce((s, i) => s + i.valorCentavos, 0);
+          const liquidoEsperado = saldo.creditosCentavos - saldo.debitosCentavos;
+
+          ultimo = { saldo, creditosListagem, debitosListagem, liquidoEsperado };
+          ok = saldo.creditosCentavos === creditosListagem
+            && saldo.debitosCentavos === debitosListagem
+            && saldo.movimentoLiquidoCentavos === liquidoEsperado;
+          if (!ok && tentativa < 5) {
+            await new Promise(r => setTimeout(r, 1000));
+          }
+        } catch (err) {
+          status = 503;
+          detalhe = `Falha de rede: ${err.message}`;
+          break;
+        }
+      }
+
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      let message;
+      if (ultimo) {
+        const { saldo, creditosListagem, debitosListagem, liquidoEsperado } = ultimo;
+        message = `Movimento: créditos ${formatarCentavos(saldo.creditosCentavos)}, débitos ${formatarCentavos(saldo.debitosCentavos)}, líquido ${formatarCentavos(saldo.movimentoLiquidoCentavos)}. `
+          + `Listagem: créditos ${formatarCentavos(creditosListagem)}, débitos ${formatarCentavos(debitosListagem)}. `
+          + (ok ? `Conforme esperado (${ms} ms).` : `Divergente do esperado (${ms} ms). Líquido calculado: ${formatarCentavos(liquidoEsperado)}.`);
+      } else {
+        message = `${detalhe || `HTTP ${status}`} em ${ms} ms. Divergente do esperado.`;
+      }
+
+      state.observed[sc.id] = { ok, status: ok ? 200 : status, ms, message };
+      document.getElementById('sqlConsole').textContent =
+        `[${new Date().toLocaleTimeString('pt-BR')}] ${sc.title}\n> Saldo e listagem de ${hoje} -> ${ok ? 'conferem' : 'divergem'} (${ms} ms)`;
+      if (status >= 400) {
+        recordErrorEntry({
+          scenario: sc.title,
+          route: `GET /api/v1/movimentos-diarios/${hoje}`,
+          status,
+          latencyMs: ms,
+          timestampUTC: new Date().toISOString(),
+          responseBody: detalhe || null
+        });
+      }
+      renderScenarioCards();
+    }
+
+    async function runScenario(id) {
+      const sc = SCENARIOS.find(s => s.id === id);
+      if (!sc || sc.pendingPhase2 || sc.manual) return;
+      if (sc.runner === 'saldoConfere') return executarSaldoConfere(sc);
+
+      let headers = {};
+      if (sc.useAuth) {
+        try {
+          headers = { ...getBasicHeaderSafe() };
+        } catch (encErr) {
+          recordErrorEntry({
+            scenario: sc.title,
+            route: `${sc.method} ${sc.path}`,
+            type: 'ENCODING_ERROR',
+            message: 'Falha ao codificar credencial em Base64.',
+            detail: encErr.message,
+            timestampUTC: new Date().toISOString()
+          });
+          state.observed[sc.id] = {
+            ok: false,
+            status: 'ERR_AUTH_ENCODE',
+            ms: 0,
+            message: 'Erro ao codificar credencial em Base64'
+          };
+          renderScenarioCards();
+          return;
+        }
+      }
+
+      const bodyPayload = sc.getBody ? sc.getBody() : null;
+      if (bodyPayload) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      const t0 = performance.now();
+      let status = 0;
+      let bodyText = '';
+      let parsedJson = null;
+
+      try {
+        const opts = { method: sc.method, headers };
+        if (bodyPayload) opts.body = JSON.stringify(bodyPayload);
+
+        const url = `${BASE_URL}${sc.path}${sc.comPeriodo ? periodoListagemQuery() : ''}`;
+        const res = await fetch(url, opts);
+        status = res.status;
+        bodyText = await res.text();
+        try { parsedJson = JSON.parse(bodyText); } catch (e) { parsedJson = null; }
+      } catch (err) {
+        status = 503;
+        bodyText = `Falha de rede ao acessar ${BASE_URL}${sc.path}: ${err.message}`;
+      }
+
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      let ok = sc.expectedCodes.includes(status);
+      let detailMsg = `HTTP ${status} em ${ms} ms`;
+
+      if (status === 200 && Array.isArray(parsedJson)) {
+        state.dbRows = parsedJson.map((item, idx) => ({
+          id: item.id ?? idx + 1,
+          tipo: item.tipo || '—',
+          descricao: item.descricao || '—',
+          valor: typeof item.valorCentavos === 'number'
+            ? (item.valorCentavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+            : (item.valor ?? '—'),
+          origem: 'GET /api/v1/lancamentos'
+        }));
+        renderDbRows();
+        document.getElementById('svg-db-sub').textContent = `[PostgreSQL · ${state.dbRows.length} item(ns) na resposta]`;
+      }
+
+      if (sc.verifyAbsentDescription) {
+        if (status !== 200 || !Array.isArray(parsedJson)) {
+          ok = false;
+          detailMsg = `HTTP ${status} em ${ms} ms — listagem não retornou array válido`;
+        } else {
+          const found = parsedJson.some(item =>
+            String(item.descricao || '').toLowerCase() === sc.verifyAbsentDescription.toLowerCase()
+          );
+          ok = !found;
+          detailMsg = found
+            ? `HTTP ${status} em ${ms} ms — FALHA: "${sc.verifyAbsentDescription}" encontrado na listagem`
+            : `HTTP ${status} em ${ms} ms — "${sc.verifyAbsentDescription}" ausente (${parsedJson.length} item(ns))`;
+        }
+      } else if (sc.unconfirmedRouteStatus) {
+        detailMsg = `HTTP ${status} em ${ms} ms — confirmar comportamento real com curl`;
+      } else {
+        detailMsg = `${detailMsg} — ${ok ? 'Conforme esperado' : 'Divergente do esperado'}`;
+      }
+
+      state.observed[sc.id] = { ok, status, ms, message: detailMsg };
+
+      const sqlBox = document.getElementById('sqlConsole');
+      sqlBox.textContent =
+        `[${new Date().toLocaleTimeString('pt-BR')}] ${sc.title}\n` +
+        `> Requisição ${sc.method} ${sc.path} -> HTTP ${status} (${ms} ms)`;
+
+      if (status >= 400) {
+        recordErrorEntry({
+          scenario: sc.title,
+          route: `${sc.method} ${sc.path}`,
+          status,
+          latencyMs: ms,
+          timestampUTC: new Date().toISOString(),
+          responseBody: parsedJson || (bodyText.slice(0, 300) || null)
+        });
+      }
+
+      document.getElementById('svg-route-label').textContent = `HTTP ${status} (${ms}ms)`;
+      document.getElementById('svg-api-sub').textContent = `Última chamada: ${ms} ms`;
+      renderScenarioCards();
+    }
+
+    async function runSelectedGroup() {
+      const list = getFilteredScenarios();
+      for (const sc of list) {
+        if (!sc.pendingPhase2 && !sc.manual) {
+          await runScenario(sc.id);
+        }
+      }
+    }
+
+    async function runAllScenarios() {
+      for (const sc of SCENARIOS) {
+        if (!sc.pendingPhase2 && !sc.manual) {
+          await runScenario(sc.id);
+        }
+      }
+    }
+
+    function clearAllResults() {
+      state.observed = {};
+      state.errorHistory = [];
+      state.dbRows = [];
+      state.loadTestResult = null;
+      document.getElementById('sqlConsole').textContent = '[Resultados limpos] Nenhuma execução registrada nesta sessão.';
+      document.getElementById('errorBox').textContent = '{\n  "status": "limpo",\n  "message": "Nenhum erro registrado após limpeza."\n}';
+      document.getElementById('svg-route-label').textContent = 'Sem medição';
+      document.getElementById('svg-db-sub').textContent = '[PostgreSQL · Aguardando leitura]';
+      document.getElementById('loadTestOutput').textContent = 'Status: Não aferido. Clique em "Iniciar teste de carga" para medir requisições reais contra a borda.';
+      renderDbRows();
+      renderScenarioCards();
+    }
+
+    function renderDbRows() {
+      const tbody = document.getElementById('dbBody');
+      tbody.textContent = '';
+
+      if (!state.dbRows.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 5;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--text-muted)';
+        td.textContent = 'Nenhum registro retornado pela API nesta sessão.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const r of state.dbRows) {
+        const tr = document.createElement('tr');
+
+        const tdId = document.createElement('td');
+        tdId.style.fontFamily = 'var(--font-mono)';
+        tdId.style.color = 'var(--text-primary)';
+        tdId.textContent = String(r.id);
+
+        const tdTipo = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (r.tipo === 'CREDITO' ? 'badge-emerald' : r.tipo === 'DEBITO' ? 'badge-rose' : 'badge-muted');
+        badge.textContent = String(r.tipo);
+        tdTipo.appendChild(badge);
+
+        const tdDesc = document.createElement('td');
+        tdDesc.style.color = 'var(--text-primary)';
+        tdDesc.textContent = String(r.descricao);
+
+        const tdValor = document.createElement('td');
+        tdValor.style.fontFamily = 'var(--font-mono)';
+        tdValor.style.color = 'var(--text-primary)';
+        tdValor.textContent = String(r.valor);
+
+        const tdOrigem = document.createElement('td');
+        tdOrigem.style.fontFamily = 'var(--font-mono)';
+        tdOrigem.style.fontSize = '11px';
+        tdOrigem.textContent = String(r.origem);
+
+        tr.append(tdId, tdTipo, tdDesc, tdValor, tdOrigem);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function handleSurefireFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      Promise.all(files.map(f => f.text().then(txt => ({ name: f.name, txt })))).then(items => {
+        const blocks = items.map(({ name, txt }) => {
+          const doc = new DOMParser().parseFromString(txt, 'text/xml');
+          const suite = doc.querySelector('testsuite');
+          if (!suite) return `${name}: XML sem <testsuite> válido`;
+
+          const header =
+            `${name} | tests=${suite.getAttribute('tests') ?? '?'} | ` +
+            `failures=${suite.getAttribute('failures') ?? '?'} | ` +
+            `errors=${suite.getAttribute('errors') ?? '?'} | ` +
+            `time=${suite.getAttribute('time') ?? '?'}s`;
+
+          const problems = Array.from(doc.querySelectorAll('testcase')).filter(tc =>
+            tc.querySelector('failure, error')
+          );
+
+          if (!problems.length) return header;
+
+          const details = problems.map(tc => {
+            const failEl = tc.querySelector('failure, error');
+            const kind = failEl ? failEl.tagName : 'problem';
+            const msg = failEl?.getAttribute('message') || failEl?.textContent?.trim()?.slice(0, 120) || '';
+            return `  - [${kind}] ${tc.getAttribute('classname') || ''}#${tc.getAttribute('name') || ''}${msg ? `: ${msg}` : ''}`;
+          });
+
+          return `${header}\n${details.join('\n')}`;
+        });
+
+        document.getElementById('surefireSummary').textContent = blocks.join('\n\n');
+      });
+    }
+
+    async function startLoadTest() {
+      const btn = document.getElementById('btnStartLoad');
+      btn.disabled = true;
+
+      let authHeaders = {};
+      try {
+        authHeaders = { ...getBasicHeaderSafe() };
+      } catch (encErr) {
+        recordErrorEntry({
+          source: 'startLoadTest',
+          type: 'ENCODING_ERROR',
+          message: 'Falha ao codificar credencial em Base64.',
+          detail: encErr.message,
+          timestampUTC: new Date().toISOString()
+        });
+        document.getElementById('loadTestOutput').textContent = 'Erro ao codificar credencial em Base64.';
+        btn.disabled = false;
+        return;
+      }
+
+      const total = 50;
+      const concurrency = 5;
+      const timeoutMs = 4000;
+      const durations = [];
+      const statusCounts = {};
+      let nextIndex = 0;
+
+      document.getElementById('loadTestOutput').textContent =
+        `Executando ${total} requisições (concorrência ${concurrency}, timeout ${timeoutMs}ms) em ${BASE_URL}/api/v1/lancamentos...`;
+
+      async function worker() {
+        while (nextIndex < total) {
+          nextIndex += 1;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          const t0 = performance.now();
+          let st = 'ERR';
+          try {
+            const res = await fetch(`${BASE_URL}/api/v1/lancamentos${periodoListagemQuery()}`, {
+              headers: authHeaders,
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            st = String(res.status);
+          } catch (e) {
+            st = e?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERR';
+          } finally {
+            clearTimeout(timer);
+          }
+          durations.push(performance.now() - t0);
+          statusCounts[st] = (statusCounts[st] || 0) + 1;
+        }
+      }
+
+      try {
+        await Promise.all(Array.from({ length: concurrency }, () => worker()));
+        durations.sort((a, b) => a - b);
+        const minMs = durations[0]?.toFixed(1) ?? '0.0';
+        const p50Ms = durations[Math.floor(durations.length * 0.5)]?.toFixed(1) ?? '0.0';
+        const p95Ms = durations[Math.floor(durations.length * 0.95)]?.toFixed(1) ?? '0.0';
+        const maxMs = durations[durations.length - 1]?.toFixed(1) ?? '0.0';
+
+        state.loadTestResult = {
+          scope: 'Exploratório no navegador (não é o QA3)',
+          timestampUTC: new Date().toISOString(),
+          requests: total,
+          concurrency,
+          timeoutMs,
+          statusCounts,
+          minMs: Number(minMs),
+          p50Ms: Number(p50Ms),
+          p95Ms: Number(p95Ms),
+          maxMs: Number(maxMs)
+        };
+
+        document.getElementById('loadTestOutput').textContent = JSON.stringify(state.loadTestResult, null, 2);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function toggleExpandDiagram() {
+      const canvas = document.getElementById('diagramCanvas');
+      const btn = document.getElementById('btnExpandDiagram');
+      canvas.classList.toggle('expanded');
+      btn.textContent = canvas.classList.contains('expanded') ? '⤡ Reduzir diagrama' : '⤢ Ampliar diagrama';
+    }
+
+    function setC4Level(level, btn) {
+      document.querySelectorAll('.c4-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['c1', 'c2', 'c3'].forEach(l => {
+        document.getElementById('layer-' + l).style.display = (l === level) ? 'inline' : 'none';
+      });
+    }
+
+    function togglePresentationMode() {
+      document.body.classList.toggle('presentation-mode');
+    }
+
+    function scrollToTarget(id, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function exportErrorLogs() {
+      const blob = new Blob([JSON.stringify(state.errorHistory, null, 2)], { type: 'application/json' });
+      triggerDownload(`logs_erro_${Date.now()}.json`, blob);
+    }
+
+    function exportDatabaseState() {
+      const csv = 'id,tipo,descricao,valor,origem\n' +
+        state.dbRows.map(r => [
+          escapeCsvField(r.id),
+          escapeCsvField(r.tipo),
+          escapeCsvField(r.descricao),
+          escapeCsvField(r.valor),
+          escapeCsvField(r.origem)
+        ].join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      triggerDownload(`banco_lancamentos_${Date.now()}.csv`, blob);
+    }
+
+    function exportFullSnapshot() {
+      const svgContent = new XMLSerializer().serializeToString(document.getElementById('c4Svg'));
+      const snapshot = {
+        exportedAtUTC: new Date().toISOString(),
+        dateSaoPaulo: getTodaySaoPaulo(),
+        edgeOnline: state.edgeOnline,
+        apiState: state.apiState,
+        observedScenarios: state.observed,
+        dbRows: state.dbRows,
+        errorHistory: state.errorHistory,
+        loadTestResult: state.loadTestResult
+      };
+      const safeJson = escapeHtml(JSON.stringify(snapshot, null, 2));
+      const html =
+        `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Evidência C4</title></head>` +
+        `<body style="background:#090b10;color:#f1f5f9;font-family:sans-serif;padding:24px;">` +
+        `<h1>Evidência de Arquitetura — Controle de Caixa</h1>` +
+        `<p>Gerado em (UTC): ${escapeHtml(snapshot.exportedAtUTC)} · Data SP: ${escapeHtml(snapshot.dateSaoPaulo)}</p>` +
+        `<h2>Diagrama C4</h2>${svgContent}` +
+        `<h2>Dados Consolidados (Apenas Medições e Respostas da Sessão)</h2><pre>${safeJson}</pre>` +
+        `</body></html>`;
+      triggerDownload(`evidencia_completa_${Date.now()}.html`, new Blob([html], { type: 'text/html;charset=utf-8' }));
+    }
+
+    function triggerDownload(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderDbRows();
+    renderScenarioCards();
+    checkHealth();
+    setInterval(checkHealth, 30000);
+  </script>
+</body>
+</html>

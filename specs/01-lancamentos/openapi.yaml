@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: Controle de Caixa - Lançamentos
+  version: 1.0.0
+  description: Registro e listagem de lançamentos do MVP local. Ver spec.md nesta pasta.
+servers:
+  - url: http://localhost:8080
+security:
+  - httpBasic: []
+components:
+  securitySchemes:
+    httpBasic:
+      type: http
+      scheme: basic
+      description: Contas de aplicação do MVP local (RF11 e RNF9). `operador` registra e lista; `consulta` apenas lista.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Chave da requisição, única por estabelecimento. Uma repetição com a mesma chave e o mesmo conteúdo devolve a resposta original.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+    Inicio:
+      name: inicio
+      in: query
+      required: true
+      description: Primeiro dia do período, inclusive.
+      schema:
+        type: string
+        format: date
+    Fim:
+      name: fim
+      in: query
+      required: true
+      description: Último dia do período, inclusive.
+      schema:
+        type: string
+        format: date
+  schemas:
+    TipoLancamento:
+      type: string
+      enum: [CREDITO, DEBITO]
+    LancamentoRequest:
+      type: object
+      required: [tipo, descricao, valorCentavos, dataReferencia]
+      properties:
+        tipo:
+          $ref: '#/components/schemas/TipoLancamento'
+        descricao:
+          type: string
+          minLength: 1
+          maxLength: 200
+        valorCentavos:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Valor em centavos, sempre positivo. O tipo indica o sentido.
+        dataReferencia:
+          type: string
+          format: date
+          description: Dia de São Paulo. Aceito de D−1 a D (DC2).
+    Lancamento:
+      type: object
+      required: [id, tipo, descricao, valorCentavos, dataReferencia, registradoEm]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tipo:
+          $ref: '#/components/schemas/TipoLancamento'
+        descricao:
+          type: string
+        valorCentavos:
+          type: integer
+          format: int64
+        dataReferencia:
+          type: string
+          format: date
+        registradoEm:
+          type: string
+          format: date-time
+    Problema:
+      type: object
+      description: Formato ProblemDetail (RFC 9457). O campo `type` identifica o erro.
+      properties:
+        type:
+          type: string
+          format: uri
+          example: urn:caixa:problema:conflito-de-idempotencia
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+  responses:
+    Nao401:
+      description: Sem credencial ou com senha inválida.
+    Proibido403:
+      description: Conta sem permissão para a operação.
+paths:
+  /api/v1/lancamentos:
+    post:
+      summary: Registrar um lançamento
+      description: >
+        Grava a chave de idempotência, o lançamento e o evento da outbox na mesma transação.
+        A resposta `201` só é enviada depois do commit.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LancamentoRequest'
+      responses:
+        '201':
+          description: >
+            Lançamento criado, ou repetição com a mesma chave e o mesmo conteúdo.
+            Nos dois casos o corpo é o mesmo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lancamento'
+        '400':
+          description: Chave ausente, em branco, com mais de 128 caracteres, ou corpo inválido.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '401':
+          $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'
+        '422':
+          description: >
+            Data fora da janela (`urn:caixa:problema:data-fora-da-janela`), ou chave já usada com
+            conteúdo diferente (`urn:caixa:problema:conflito-de-idempotencia`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+    get:
+      summary: Listar lançamentos por período
+      parameters:
+        - $ref: '#/components/parameters/Inicio'
+        - $ref: '#/components/parameters/Fim'
+      responses:
+        '200':
+          description: >
+            Lançamentos entre `inicio` e `fim`, inclusive. Ordem: `registradoEm` e, em empate, `id`.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Lancamento'
+        '400':
+          description: >
+            `inicio` posterior a `fim` (`urn:caixa:problema:periodo-invalido`), ou parâmetro
+            ausente ou mal formado (resposta padrão do framework).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '401':
+          $ref: '#/components/responses/Nao401'

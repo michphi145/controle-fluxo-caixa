@@ -1,0 +1,42 @@
+server:
+  # Ambiente local: a API escuta só em loopback, com HTTP sem TLS (RF11 e RNF9).
+  address: ${SERVIDOR_ENDERECO:127.0.0.1}
+  port: ${SERVIDOR_PORTA:8080}
+
+spring:
+  application:
+    name: lancamentos
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lancamentos}
+    username: ${DB_USER:lancamentos}
+    password: ${DB_PASSWORD}
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORTA:5672}
+    username: ${RABBITMQ_USUARIO}
+    password: ${RABBITMQ_SENHA}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+caixa:
+  # Estabelecimento único do MVP. A chave de idempotência é escopada por ele (spec 01).
+  estabelecimento: ${ESTABELECIMENTO:estabelecimento-local}
+  seguranca:
+    # Senhas das contas de aplicação (RF11 e RNF9). Valores padrão apenas para o ambiente local.
+    # Sem valor padrão: a aplicação não sobe sem as variáveis definidas (ver scripts/definir-segredos.ps1).
+    operador-senha: ${OPERADOR_SENHA}
+    consulta-senha: ${CONSULTA_SENHA}
+  publicador:
+    # Publicador da outbox (perfil publicador, spec 05). Lote e intervalo são parâmetros iniciais do MVP1.
+    lote: 100
+    intervalo-ms: 1000
+    tempo-confirmacao-ms: 5000
+    espera-inicial-ms: 5000
+    espera-maxima-ms: 300000

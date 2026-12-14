@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: Controle de Caixa - Feed interno de lançamentos
+  version: 1.0.0
+  description: >
+    Feed por cursor de movimentações, usado pelo Saldo diário (spec 02). Rota interna: a borda Nginx
+    recusa `/api/interna` com 403 (QA8). Ver spec.md nesta pasta.
+servers:
+  - url: http://localhost:8080
+security:
+  - httpBasic: []
+components:
+  securitySchemes:
+    httpBasic:
+      type: http
+      scheme: basic
+      description: Somente a conta `saldo` (role SALDO) acessa o feed.
+  parameters:
+    Apos:
+      name: apos
+      in: query
+      required: true
+      description: Último número de posição já consumido. Use 0 para ler desde o início. Negativo recebe 400.
+      schema:
+        type: integer
+        format: int64
+        minimum: 0
+    Limite:
+      name: limite
+      in: query
+      required: false
+      description: Tamanho máximo da página. Padrão 100. Fora de 1 a 500 recebe 400.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 500
+        default: 100
+  schemas:
+    TipoLancamento:
+      type: string
+      enum: [CREDITO, DEBITO]
+    ItemFeed:
+      type: object
+      description: Um evento da outbox, na ordem de posição. Ver CF7.
+      required: [posicao, eventoId, lancamentoId, tipo, valorCentavos, dataReferencia, registradoEm]
+      properties:
+        posicao:
+          type: integer
+          format: int64
+          description: Posição sequencial do evento. Próximo cursor é o maior `posicao` recebido.
+        eventoId:
+          type: string
+          format: uuid
+          description: Identificador do evento da outbox. Chave de efeito único no consumidor (RNF6).
+        lancamentoId:
+          type: string
+          format: uuid
+        tipo:
+          $ref: '#/components/schemas/TipoLancamento'
+        valorCentavos:
+          type: integer
+          format: int64
+          minimum: 1
+        dataReferencia:
+          type: string
+          format: date
+          description: Dia de São Paulo do lançamento.
+        registradoEm:
+          type: string
+          format: date-time
+          description: Instante de registro em UTC.
+    Problema:
+      type: object
+      description: Formato ProblemDetail (RFC 9457). O campo `type` identifica o erro.
+      properties:
+        type:
+          type: string
+          format: uri
+          example: urn:caixa:problema:parametro-invalido
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+  responses:
+    Nao401:
+      description: Sem credencial ou com senha inválida.
+    Proibido403:
+      description: Conta sem role SALDO (operador e consulta recebem 403).
+paths:
+  /api/interna/v1/lancamentos/feed:
+    get:
+      summary: Ler eventos do feed a partir de um cursor
+      description: >
+        Retorna os eventos com `posicao` maior que `apos`, em ordem crescente de posição, até `limite`.
+        Não altera dados. Eventos cuja posição ainda não foi confirmada não aparecem (CF3).
+      parameters:
+        - $ref: '#/components/parameters/Apos'
+        - $ref: '#/components/parameters/Limite'
+      responses:
+        '200':
+          description: Lista de eventos, possivelmente vazia (CF5).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ItemFeed'
+        '400':
+          description: >
+            `apos` negativo, `limite` fora de 1 a 500, ou parâmetro ausente ou mal formado
+            (`urn:caixa:problema:parametro-invalido`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+        '401':
+          $ref: '#/components/responses/Nao401'
+        '403':
+          $ref: '#/components/responses/Proibido403'

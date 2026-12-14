@@ -1,0 +1,11 @@
+﻿
+
+id             : 02c24ba0-7e3a-4fed-abb4-7f7e1f2eb233
+tipo           : DEBITO
+descricao      : Ensaio broker fora 0e329d1b-4a93-4512-8cf2-86022f5263c8
+valorCentavos  : 4000
+dataReferencia : 2026-12-13
+registradoEm   : 2026-12-13T22:41:08.698201Z
+
+
+

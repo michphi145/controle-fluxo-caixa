@@ -1,0 +1,22 @@
+﻿Spike de viabilidade do QA9 | período 2026-12-12 a 2026-12-13 | captura iniciada em 2026-12-13T22:16:32
+Leitura de Lançamentos às 22:16:32; leitura de Saldo às 22:16:32
+
+Totais por data (a partir dos lançamentos oficiais):
+
+data       creditos debitos liquido
+----       -------- ------- -------
+2026-12-12        0       0       0
+2026-12-13    18500    5000   13500
+
+
+
+Comparação com o movimento diário do Saldo:
+
+data       liquido_csv liquido_saldo confere
+----       ----------- ------------- -------
+2026-12-12           0             0    True
+2026-12-13       13500         13500    True
+
+
+
+Dias divergentes: 0 de 2

@@ -1,0 +1,4 @@
+# Perfil do processo publicador (ADR2). Usa o mesmo artefato de Lançamentos, sem servidor HTTP.
+spring:
+  main:
+    web-application-type: none

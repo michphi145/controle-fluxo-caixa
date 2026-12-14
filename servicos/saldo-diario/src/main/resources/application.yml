@@ -1,0 +1,45 @@
+server:
+  # Ambiente local: a API escuta só em loopback, com HTTP sem TLS (RF11 e RNF9).
+  address: ${SERVIDOR_ENDERECO:127.0.0.1}
+  port: ${SERVIDOR_PORTA:8082}
+
+spring:
+  application:
+    name: saldo-diario
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/saldo}
+    username: ${DB_USER:saldo}
+    password: ${SALDO_DB_PASSWORD}
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORTA:5672}
+    username: ${RABBITMQ_USUARIO}
+    password: ${RABBITMQ_SENHA}
+    listener:
+      simple:
+        # A confirmação acontece depois do método do consumidor, que já fez o commit (spec 03, M9).
+        acknowledge-mode: auto
+        # Quem esgota as tentativas vai para a DLQ, e não volta à fila principal (spec 05).
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          stateless: true
+          # Três tentativas no total: a inicial, uma após 5 s e outra 15 s depois da segunda falha.
+          max-attempts: 3
+          initial-interval: 5s
+          multiplier: 3
+          max-interval: 15s
+  mvc:
+    problemdetails:
+      enabled: true
+
+caixa:
+  saldo:
+    # Falha injetada para o cenário F4 (plano da primeira fatia). Vazio em operação normal.
+    falha-evento-id: ${FALHA_EVENTO_ID:}
+  seguranca:
+    # Contas de consulta. Operador e consulta leem, e nenhuma registra.
+    operador-senha: ${OPERADOR_SENHA}
+    consulta-senha: ${CONSULTA_SENHA}

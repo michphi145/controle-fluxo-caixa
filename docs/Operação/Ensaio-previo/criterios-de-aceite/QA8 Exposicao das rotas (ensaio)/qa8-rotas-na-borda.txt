@@ -1,0 +1,13 @@
+﻿QA8 (ensaio) | 2026-12-13 | entrada publica em 127.0.0.1:8081
+
+teste                                         esperado obtido confere
+-----                                         -------- ------ -------
+negocio: listagem de Lancamentos (autorizada) 200      200       True
+negocio: saldo do dia (autorizada)            200      200       True
+interna: feed sem credencial                  403      403       True
+interna: feed com credencial                  403      403       True
+gestao: actuator health                       403      403       True
+
+
+
+Limitacao: o acesso interno da identidade da Consolidacao ao feed e ao recorte nao foi testado; as rotas /api/interna ainda nao existem no codigo.

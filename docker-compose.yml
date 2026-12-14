@@ -1,0 +1,56 @@
+services:
+  postgres-lancamentos:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lancamentos
+      POSTGRES_USER: lancamentos
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD (scripts/definir-segredos.ps1)}
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lancamentos -d lancamentos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Banco próprio do Saldo diário (spec 03). Não compartilha dados com Lançamentos.
+  postgres-saldo:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: saldo
+      POSTGRES_USER: saldo
+      POSTGRES_PASSWORD: ${SALDO_DB_PASSWORD:?defina SALDO_DB_PASSWORD (scripts/definir-segredos.ps1)}
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saldo -d saldo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Broker do MVP1 (ADR2). Usuário e senha vêm do ambiente, nunca do arquivo.
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USUARIO:?defina RABBITMQ_USUARIO}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_SENHA:?defina RABBITMQ_SENHA}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  nginx-borda:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./painel:/usr/share/nginx/html/painel:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - postgres-lancamentos

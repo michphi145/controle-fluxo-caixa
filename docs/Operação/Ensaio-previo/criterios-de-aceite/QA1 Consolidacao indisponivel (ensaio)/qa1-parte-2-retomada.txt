@@ -1,0 +1,15 @@
+﻿Saldo de volta, após 40 segundos:
+
+data       creditosCentavos debitosCentavos movimentoLiquidoCentavos
+----       ---------------- --------------- ------------------------
+2026-12-13            23500            5000                    18500
+
+
+
+Fila depois da retomada:
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	consumers
+consolidacao.movimentacoes.falhas	1	0
+consolidacao.movimentacoes	0	1
+
