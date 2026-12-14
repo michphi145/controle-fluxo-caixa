@@ -8,7 +8,7 @@ Os diagramas de contexto, contêineres, componentes, classes, dados, sequências
 
 ## Visão da solução
 
-A confirmação ao caixa ocorre depois que o registro oficial e o evento são gravados na mesma transação, no **banco de dados de Lançamentos**. O evento fica na **outbox**, tabela que guarda eventos para entrega posterior. O diagrama mostra o feed por cursor, alternativa recomendada na **ADR2 (Canal de entrega das movimentações)**.
+A confirmação ao caixa ocorre depois que o registro oficial e o evento são gravados na mesma transação, no **banco de dados de Lançamentos**. O evento fica na **outbox**, tabela que guarda eventos para entrega posterior. O diagrama mostra o feed por cursor, alternativa analisada na **ADR2 (Canal de entrega das movimentações)** e não adotada. O canal do MVP é o RabbitMQ.
 
 ```mermaid
 flowchart TB
@@ -147,7 +147,7 @@ As permissões estão descritas em **Segurança no consumo**. As evidências fic
 | Decisão | Critério | Status |
 |---|---|---|
 | **ADR1. Separação entre registro e saldo diário** | Manter a confirmação do registro disponível durante uma falha do Saldo diário. | **Definida** |
-| **ADR2. Canal de entrega das movimentações** | Comparar o esforço de implementação e operação e o efeito das falhas persistentes sobre a atualização do saldo. | **Proposta** |
+| **ADR2. Canal de entrega das movimentações** | Comparar o esforço de implementação e operação e o efeito das falhas persistentes sobre a atualização do saldo. | **Definida: RabbitMQ (13/12/2026)** |
 | **ADR3. Projeção de consulta e reconstrução** | Recompor o saldo a partir do histórico oficial e preservar uma projeção consistente para consulta. | **Proposta** |
 | **ADR4. Entrada HTTPS na implantação de referência** | Restringir a exposição às APIs de negócio e encaminhar chamadas aos serviços pela rede privada. | **Proposta** |
 
@@ -163,7 +163,7 @@ A confirmação ocorre após a gravação em Lançamentos, enquanto o Saldo diá
 
 ### ADR2. Canal de entrega das movimentações
 
-A decisão compara o esforço de implementação e operação com base em quatro critérios medidos no teste local.
+A decisão adota o RabbitMQ para o MVP. O feed por cursor foi analisado como alternativa, com base em quatro critérios medidos no teste local, e não foi adotado. Os parágrafos sobre o feed descrevem essa alternativa.
 
 1. **Continuidade do registro.** Verificar se Lançamentos confirma novas movimentações enquanto a falha de processamento está ativa.
 2. **Pendências e impacto no saldo.** Identificar quais movimentações ficam pendentes, quais são aplicadas e quais valores a consulta devolve durante a falha.
@@ -172,7 +172,7 @@ A decisão compara o esforço de implementação e operação com base em quatro
 
 | Alternativa | Avaliação |
 |---|---|
-| **Feed por cursor** | Recomendado para o MVP. Há um único consumidor, e a outbox já preserva o que precisa ser entregue. A aplicação assume a ordenação, a leitura e a retomada. |
+| **Feed por cursor** | Alternativa analisada e não adotada. Há um único consumidor, e a outbox já preserva o que precisa ser entregue. A aplicação assumiria a ordenação, a leitura e a retomada. |
 | **RabbitMQ com fila quorum e DLQ** | Em avaliação. Um publicador entrega os eventos da outbox ao broker. A DLQ permite tratar uma pendência enquanto as demais mensagens seguem, na configuração avaliada. |
 | **Kafka** | Descartado nesta versão. Há um único consumidor, a reconstrução parte dos lançamentos oficiais e a operação de um log de eventos dedicado acrescenta custo para o escopo atual. |
 
@@ -238,7 +238,7 @@ Como alternativa, o acesso direto por HTTPS na rede privada exige menos componen
 | Escolha | Ganho | Custo ou limite | O que orienta a revisão |
 |---|---|---|---|
 | **Separar Lançamentos e Saldo diário (ADR1)** | Uma falha de Saldo diário pode ser isolada sem interromper a confirmação de novos lançamentos. | A atualização assíncrona admite defasagem e exige controle de pendências e reentregas. | Verificar a continuidade do registro no QA1 e a latência de atualização no QA4. |
-| **Recomendar o feed por cursor para o MVP (ADR2)** | Aproveita a outbox e reduz a infraestrutura para um único consumidor. | A aplicação assume ordenação e retomada. Uma falha persistente impede o avanço das movimentações seguintes. | Comparar com RabbitMQ pelo impacto na consulta, pelo tempo de recuperação e pelo esforço de tratar e reenviar pendências. |
+| **Adotar RabbitMQ no MVP (ADR2)** | Usa a infraestrutura de mensageria com DLQ para tratar falhas persistentes sem bloquear as demais mensagens. | A operação precisa tratar e reenviar pendências, e a mensageria é um componente a mais. | A alternativa feed por cursor foi analisada e não adotada. Os critérios de comparação estão no teste local. |
 | **Consultar uma projeção e reconstruí-la separadamente (ADR3)** | A consulta permanece disponível com a última projeção consistente durante a reconstrução. | O saldo pode ficar defasado. A reconstrução exige um recorte consistente, espaço para a projeção em construção e retomada a partir do corte. | Verificar reentrega e reconstrução no QA2 e medir desempenho no pico no QA3. Avaliar cache quando a medição identificar gargalo no banco e repetição de consultas. |
 | **Compartilhar a instância PostgreSQL na implantação de referência** | Bases lógicas e credenciais próprias com custo e operação de uma única instância. | A instância é um ponto comum de falha e de disputa por recursos. | Avaliar separação física se a disponibilidade ou a capacidade exigirem isolamento adicional. |
 | **Propor um balanceador gerenciado para a entrada HTTPS (ADR4)** | Centraliza certificados e exposição das rotas de negócio. O Nginx permite verificar essa política no MVP local. | O balanceador acrescenta custo e configuração específica do provedor. A simulação local valida a política no Nginx. | Executar o QA8 no MVP local e repetir a verificação na implantação de referência. |
@@ -250,7 +250,7 @@ Como alternativa, o acesso direto por HTTPS na rede privada exige menos componen
 | Quem acessa | Permissão |
 |---|---|
 | **Operação do caixa** | Usar as rotas de negócio para as quais a pessoa que opera o caixa tem permissão. |
-| **Serviço de Saldo diário** | Chamar as rotas internas de Lançamentos para obter o recorte e, se o feed for escolhido, buscar as movimentações. |
+| **Serviço de Saldo diário** | Consumir as movimentações pelo RabbitMQ. A rota de recorte de Lançamentos não é usada no MVP. |
 | **Equipe de operação** | Solicitar a reconstrução pelo comando e acompanhar sua execução. A consulta às tabelas operacionais usa uma credencial de somente leitura. |
 
 As rotas verificam as permissões. Uma credencial ausente ou inválida recebe `401 Unauthorized`. Uma credencial válida sem permissão para a operação recebe `403 Forbidden`. A especificação da API `v1` reúne os demais códigos de resposta.
@@ -312,7 +312,7 @@ A notificação automática para reconstruções encerradas como **Falha** pode 
 | **Spring Boot Actuator e Micrometer** | Saúde e métricas dos serviços. |
 | **Verificador HTTP de alertas** | Consulta o grupo de atualização do saldo e aplica a regra de leituras consecutivas. |
 | **Webhook HTTP de teste** | Registra o recebimento do aviso como evidência do teste. |
-| **HTTP interno com feed por cursor** | Alternativa recomendada na ADR2. |
+| **HTTP interno com feed por cursor** | Alternativa analisada na ADR2 e não adotada. |
 | **RabbitMQ com fila quorum e DLQ** | Alternativa em avaliação. Se escolhido, integra o Docker Compose. |
 
 ### Tecnologia da implantação de referência
