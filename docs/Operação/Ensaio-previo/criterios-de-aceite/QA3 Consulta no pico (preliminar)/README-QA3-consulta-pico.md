@@ -9,9 +9,9 @@ Ensaiar a carga de consulta do saldo diário no pico: 50 requisições por segun
 ## Resultado
 
 - k6 v2.4.0, execução local, sem interrupções: 15001 iterações, código de saída 0.
-- Consultas corretas dentro de 2 s: 14966 de 15001 (99,76%). Limiar: 95%. Atendido.
+- Requisições sem falha dentro de 2 s: 14967 de 15001 (99,77%), conforme `http_req_failed` do `resumo-k6.json`. Limiar: 95%. Atendido.
 - Latência das consultas bem-sucedidas: p95 de 111,68 ms. Limiar: menos de 300 ms. Atendido.
-- Falhas de requisição: 34 de 15001 (0,22%). Todas são timeouts do cliente, de 2 s, concentradas em um mesmo segundo, por volta de 27 s após o início. Nenhum erro foi registrado no log do Saldo nesse período.
+- Falhas de requisição: 34 de 15001 (0,23%). Todas são timeouts do cliente, de 2 s, concentradas em um mesmo segundo, por volta de 27 s após o início. Nenhum erro foi registrado no log do Saldo nesse período.
 
 ## Limitações
 
