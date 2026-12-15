@@ -1071,6 +1071,58 @@
     .mx-lane.g-sup { background: #f3e8ff; border-color: #c084fc; }
     .mx-node.mx-capnode.c-cap, .mx-node.c-req, .mx-node.c-crit, .mx-node.c-comp { margin-right: 20px; }
     @media (max-width: 900px) { .mx-viewport { overflow-x: auto; } }
+    /* Bloco &quot;Um dia no caixa da loja&quot; (CSS próprio, sem dependências externas) */
+    .st-block { max-width: 1360px; margin: 0 auto 1.35rem; padding: 22px 20px 20px; background: #F4F7FB; color: #0F1F3D; border: 1px solid #D3DFEE; border-radius: 20px; font-family: inherit; outline: none; }
+    .st-block .hidden { display: none !important; }
+    .st-head { margin-bottom: 16px; }
+    .st-title { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin: 0; color: #0F1F3D; line-height: 1.2; }
+    .st-sub { font-size: 15px; color: #4C6280; margin: 4px 0 0; }
+    .st-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .st-tab { width: 100%; padding: 12px 10px; border-radius: 14px; border: 0; background: #EAF0FA; color: #1D3557; font: inherit; font-size: 13.5px; font-weight: 700; text-align: center; cursor: pointer; transition: background .2s ease; }
+    .st-tab:hover { background: #DFE9F8; }
+    .st-tab.on { background: #1246D6; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .st-main { display: grid; grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .st-left { background: #EEF3FA; border: 1px solid #D3DFEE; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; min-width: 0; }
+    .st-left-title { font-size: 21px; font-weight: 700; margin: 0 0 14px; color: #0F1F3D; }
+    .st-frame { background: #fff; border: 1px solid #9BB2D1; border-radius: 14px; overflow: hidden; }
+    .st-block svg { width: 100%; height: auto; display: block; user-select: none; }
+    .st-block .flow-arrow { fill: none; stroke: #3B557A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .st-bottom { margin-top: 16px; }
+    .st-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .st-card { border-radius: 14px; padding: 16px 20px; }
+    .st-card-g { background: #E3F3EA; }
+    .st-card-b { background: #E3ECFC; }
+    .st-card-t { font-size: 14px; font-weight: 700; }
+    .st-card-g .st-card-t { color: #143D2B; }
+    .st-card-b .st-card-t { color: #142D5C; }
+    .st-card-v { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -0.01em; }
+    .st-card-g .st-card-v { color: #165239; }
+    .st-card-b .st-card-v { color: #1142B8; }
+    .st-card-s { font-size: 12px; font-weight: 500; margin-top: 4px; }
+    .st-card-g .st-card-s { color: #35634E; }
+    .st-card-b .st-card-s { color: #3B5990; }
+    .st-ledger { background: #fff; border: 1px solid #9BB2D1; border-radius: 14px; padding: 14px 20px; }
+    .st-ledger-t { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .st-ledger-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 13px; color: #2B3E5A; padding: 2px 0; }
+    .st-ledger-row span:nth-child(2) { text-align: center; }
+    .st-ledger-row span:nth-child(3) { text-align: right; font-weight: 500; }
+    .st-ledger-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid #CBD8EC; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .st-ledger-foot span:first-child { font-size: 12px; color: #4C6280; }
+    .st-ledger-foot span:last-child { font-size: 15px; font-weight: 800; color: #165239; }
+    .st-right { background: #fff; border: 1px solid #CBD8EC; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; min-width: 0; }
+    .st-r-title { font-size: 27px; font-weight: 800; line-height: 1.2; margin: 0; color: #0F1F3D; }
+    .st-r-h { font-size: 18px; font-weight: 700; color: #1246D6; margin: 24px 0 8px; }
+    .st-r-p { font-size: 16px; line-height: 1.6; color: #1E2E4A; margin: 0; }
+    .st-foot { margin-top: 18px; padding-top: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .st-count { font-size: 14px; font-weight: 700; color: #4C6280; }
+    .st-btns { display: flex; align-items: center; gap: 12px; }
+    .st-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 12px; cursor: pointer; }
+    .st-btn-ghost { background: #fff; color: #1D3557; border: 1px solid #CBD8EC; }
+    .st-btn-ghost:hover { background: #EAF1FC; }
+    .st-btn-main { background: #1246D6; color: #fff; border: 0; }
+    .st-btn-main:hover { background: #0E39B0; }
+    .st-end { font-size: 15px; font-weight: 700; color: #4C6280; }
+    @media (max-width: 900px) { .st-main { grid-template-columns: 1fr; } .st-tabs { grid-template-columns: 1fr; } }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1122,91 +1174,38 @@
             &lt;/div&gt;
           &lt;/div&gt;
 
-          &lt;!-- Diagrama de Contexto e Escopo --&gt;
-          &lt;div class=&quot;svg-card&quot;&gt;
-            &lt;svg viewBox=&quot;0 0 690 410&quot; role=&quot;img&quot; aria-label=&quot;Diagrama de contexto mostrando Comerciante interagindo com o Sistema de Controle de Caixa e os sistemas externos fora de escopo.&quot;&gt;
-              &lt;defs&gt;
-                &lt;marker id=&quot;ctx-arrow&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6.5&quot; markerHeight=&quot;6.5&quot; orient=&quot;auto-start-reverse&quot;&gt;
-                  &lt;path d=&quot;M 0 1.5 L 9 5 L 0 8.5 z&quot; fill=&quot;#1e293b&quot; /&gt;
-                &lt;/marker&gt;
-                &lt;marker id=&quot;ctx-arrow-blue&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6.5&quot; markerHeight=&quot;6.5&quot; orient=&quot;auto-start-reverse&quot;&gt;
-                  &lt;path d=&quot;M 0 1.5 L 9 5 L 0 8.5 z&quot; fill=&quot;#1168bd&quot; /&gt;
-                &lt;/marker&gt;
-              &lt;/defs&gt;
-
-              &lt;!-- Ator: Comerciante / Operador --&gt;
-              &lt;g&gt;
-                &lt;circle cx=&quot;105&quot; cy=&quot;142&quot; r=&quot;24&quot; fill=&quot;#08427b&quot; /&gt;
-                &lt;rect x=&quot;38&quot; y=&quot;160&quot; width=&quot;134&quot; height=&quot;90&quot; rx=&quot;16&quot; fill=&quot;#08427b&quot; /&gt;
-                &lt;text x=&quot;105&quot; y=&quot;186&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;700&quot; fill=&quot;#ffffff&quot;&gt;Comerciante /&lt;/text&gt;
-                &lt;text x=&quot;105&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;700&quot; fill=&quot;#ffffff&quot;&gt;Operador&lt;/text&gt;
-                &lt;text x=&quot;105&quot; y=&quot;220&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#cbd5e1&quot;&gt;[Pessoa]&lt;/text&gt;
-                &lt;text x=&quot;105&quot; y=&quot;236&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; fill=&quot;#e2e8f0&quot;&gt;Registra e consulta caixa&lt;/text&gt;
-              &lt;/g&gt;
-
-              &lt;!-- Sistema Central: Controle de Caixa --&gt;
-              &lt;g&gt;
-                &lt;rect x=&quot;246&quot; y=&quot;88&quot; width=&quot;222&quot; height=&quot;220&quot; rx=&quot;14&quot; fill=&quot;#1168bd&quot; stroke=&quot;#08427b&quot; stroke-width=&quot;2&quot; /&gt;
-                &lt;text x=&quot;357&quot; y=&quot;118&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;800&quot; fill=&quot;#ffffff&quot;&gt;Sistema de Controle&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;136&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;800&quot; fill=&quot;#ffffff&quot;&gt;de Caixa&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;#dbeafe&quot;&gt;[Sistema de Software • MVP1]&lt;/text&gt;
-
-                &lt;rect x=&quot;262&quot; y=&quot;168&quot; width=&quot;190&quot; height=&quot;124&quot; rx=&quot;8&quot; fill=&quot;rgba(255,255,255,0.14)&quot; stroke=&quot;rgba(255,255,255,0.35)&quot; stroke-width=&quot;1&quot; /&gt;
-                &lt;text x=&quot;357&quot; y=&quot;188&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#ffffff&quot;&gt;Dentro do Escopo:&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;206&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;#f8fafc&quot;&gt;&amp;bull; Entradas e saídas (RF-01)&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;224&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;#f8fafc&quot;&gt;&amp;bull; Consulta por período (RF-02)&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;242&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;#f8fafc&quot;&gt;&amp;bull; Movimento líquido diário (RF-03)&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;260&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;#f8fafc&quot;&gt;&amp;bull; Exportação em CSV (RF-04)&lt;/text&gt;
-                &lt;text x=&quot;357&quot; y=&quot;278&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#dbeafe&quot;&gt;&amp;bull; TLS, AuthN/AuthZ e Auditoria&lt;/text&gt;
-              &lt;/g&gt;
-
-              &lt;!-- Setas Comerciante &lt;-&gt; Sistema --&gt;
-              &lt;line x1=&quot;172&quot; y1=&quot;180&quot; x2=&quot;242&quot; y2=&quot;180&quot; stroke=&quot;#1168bd&quot; stroke-width=&quot;2&quot; marker-end=&quot;url(#ctx-arrow-blue)&quot; /&gt;
-              &lt;text x=&quot;207&quot; y=&quot;164&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; font-weight=&quot;700&quot; fill=&quot;#0f2942&quot;&gt;Registra&lt;/text&gt;
-              &lt;text x=&quot;207&quot; y=&quot;174&quot; text-anchor=&quot;middle&quot; font-size=&quot;9&quot; fill=&quot;#475569&quot;&gt;[HTTPS / TLS]&lt;/text&gt;
-
-              &lt;line x1=&quot;246&quot; y1=&quot;230&quot; x2=&quot;176&quot; y2=&quot;230&quot; stroke=&quot;#1e293b&quot; stroke-width=&quot;1.8&quot; stroke-dasharray=&quot;4 3&quot; marker-end=&quot;url(#ctx-arrow)&quot; /&gt;
-              &lt;text x=&quot;209&quot; y=&quot;244&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; font-weight=&quot;700&quot; fill=&quot;#0f2942&quot;&gt;Consulta / CSV&lt;/text&gt;
-              &lt;text x=&quot;209&quot; y=&quot;255&quot; text-anchor=&quot;middle&quot; font-size=&quot;9&quot; fill=&quot;#475569&quot;&gt;[50 req/s pico]&lt;/text&gt;
-
-              &lt;!-- Bloco Fora de Escopo (Direita) --&gt;
-              &lt;g&gt;
-                &lt;rect x=&quot;506&quot; y=&quot;38&quot; width=&quot;168&quot; height=&quot;314&quot; rx=&quot;12&quot; fill=&quot;#f8fafc&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;6 4&quot; /&gt;
-                &lt;text x=&quot;590&quot; y=&quot;62&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#be123c&quot; letter-spacing=&quot;0.04em&quot;&gt;FORA DO ESCOPO&lt;/text&gt;
-
-                &lt;rect x=&quot;522&quot; y=&quot;78&quot; width=&quot;136&quot; height=&quot;54&quot; rx=&quot;8&quot; fill=&quot;#e2e8f0&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1.2&quot; /&gt;
-                &lt;text x=&quot;590&quot; y=&quot;102&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#334155&quot;&gt;Pagamentos&lt;/text&gt;
-                &lt;text x=&quot;590&quot; y=&quot;118&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; fill=&quot;#64748b&quot;&gt;[Meios de captura / TEF]&lt;/text&gt;
-
-                &lt;rect x=&quot;522&quot; y=&quot;142&quot; width=&quot;136&quot; height=&quot;54&quot; rx=&quot;8&quot; fill=&quot;#e2e8f0&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1.2&quot; /&gt;
-                &lt;text x=&quot;590&quot; y=&quot;166&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#334155&quot;&gt;Controle de Estoque&lt;/text&gt;
-                &lt;text x=&quot;590&quot; y=&quot;182&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; fill=&quot;#64748b&quot;&gt;[Gestão de itens / SKU]&lt;/text&gt;
-
-                &lt;rect x=&quot;522&quot; y=&quot;206&quot; width=&quot;136&quot; height=&quot;54&quot; rx=&quot;8&quot; fill=&quot;#e2e8f0&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1.2&quot; /&gt;
-                &lt;text x=&quot;590&quot; y=&quot;230&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#334155&quot;&gt;Processo de Vendas&lt;/text&gt;
-                &lt;text x=&quot;590&quot; y=&quot;246&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; fill=&quot;#64748b&quot;&gt;[PDV / Pedidos]&lt;/text&gt;
-
-                &lt;rect x=&quot;522&quot; y=&quot;270&quot; width=&quot;136&quot; height=&quot;54&quot; rx=&quot;8&quot; fill=&quot;#e2e8f0&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1.2&quot; /&gt;
-                &lt;text x=&quot;590&quot; y=&quot;294&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#334155&quot;&gt;Conciliação Bancária&lt;/text&gt;
-                &lt;text x=&quot;590&quot; y=&quot;310&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.5&quot; fill=&quot;#64748b&quot;&gt;[Extratos / Liquidação]&lt;/text&gt;
-              &lt;/g&gt;
-
-              &lt;!-- Legenda Rodapé --&gt;
-              &lt;rect x=&quot;16&quot; y=&quot;368&quot; width=&quot;658&quot; height=&quot;28&quot; rx=&quot;6&quot; fill=&quot;#f8fafc&quot; stroke=&quot;#cbd5e1&quot; stroke-width=&quot;1&quot; /&gt;
-              &lt;rect x=&quot;28&quot; y=&quot;376&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#08427b&quot; /&gt;
-              &lt;text x=&quot;46&quot; y=&quot;386&quot; font-size=&quot;10.5&quot; font-weight=&quot;600&quot; fill=&quot;#334155&quot;&gt;Ator&lt;/text&gt;
-              &lt;rect x=&quot;92&quot; y=&quot;376&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#1168bd&quot; /&gt;
-              &lt;text x=&quot;110&quot; y=&quot;386&quot; font-size=&quot;10.5&quot; font-weight=&quot;600&quot; fill=&quot;#334155&quot;&gt;Sistema em Escopo (MVP1)&lt;/text&gt;
-              &lt;rect x=&quot;275&quot; y=&quot;376&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#e2e8f0&quot; stroke=&quot;#94a3b8&quot; /&gt;
-              &lt;text x=&quot;293&quot; y=&quot;386&quot; font-size=&quot;10.5&quot; font-weight=&quot;600&quot; fill=&quot;#334155&quot;&gt;Domínios Externos Não Integrados (Fora de Escopo)&lt;/text&gt;
-            &lt;/svg&gt;
-          &lt;/div&gt;
         &lt;/div&gt;
 
         &lt;!-- Comparativo Estrutural AS-IS vs TO-BE --&gt;
       &lt;/section&gt;
 
       &lt;!-- SEÇÃO 2: BUSINESS CAPABILITY MAP MULTINÍVEL + INSPETOR + TABELAS --&gt;
+      &lt;div class=&quot;st-wrap-outer&quot;&gt;
+        &lt;div class=&quot;st-block&quot; id=&quot;st-root&quot; tabindex=&quot;0&quot;&gt;
+          &lt;header class=&quot;st-head&quot;&gt;
+            &lt;h3 class=&quot;st-title&quot;&gt;Um dia no caixa da loja&lt;/h3&gt;
+            &lt;p class=&quot;st-sub&quot;&gt;Do registro das movimentações à conferência do relatório&lt;/p&gt;
+          &lt;/header&gt;
+          &lt;nav class=&quot;st-tabs&quot; id=&quot;st-tabs&quot; aria-label=&quot;Capítulos da história&quot;&gt;&lt;/nav&gt;
+          &lt;div class=&quot;st-main&quot;&gt;
+            &lt;section class=&quot;st-left&quot;&gt;
+              &lt;h4 class=&quot;st-left-title&quot; id=&quot;st-left-title&quot;&gt;&lt;/h4&gt;
+              &lt;div class=&quot;st-frame&quot; id=&quot;st-diagram&quot;&gt;&lt;/div&gt;
+              &lt;div id=&quot;st-bottom&quot;&gt;&lt;/div&gt;
+            &lt;/section&gt;
+            &lt;aside class=&quot;st-right&quot; id=&quot;st-right&quot;&gt;&lt;/aside&gt;
+          &lt;/div&gt;
+          &lt;footer class=&quot;st-foot&quot;&gt;
+            &lt;span class=&quot;st-count&quot; id=&quot;st-counter&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;st-btns&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;st-btn st-btn-ghost hidden&quot; id=&quot;st-prev&quot;&gt;← Capítulo anterior&lt;/button&gt;
+              &lt;button type=&quot;button&quot; class=&quot;st-btn st-btn-main&quot; id=&quot;st-next&quot;&gt;Próximo capítulo →&lt;/button&gt;
+              &lt;span class=&quot;st-end hidden&quot; id=&quot;st-end&quot;&gt;Fim da demonstração&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/footer&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
 &lt;section class=&quot;panel-section&quot; aria-labelledby=&quot;fluxo-heading&quot;&gt;
         &lt;div class=&quot;section-header&quot;&gt;
           &lt;div&gt;
@@ -1225,51 +1224,51 @@
 
               &lt;!-- Ideia bruta --&gt;
               &lt;rect x=&quot;10&quot; y=&quot;125&quot; width=&quot;120&quot; height=&quot;70&quot; rx=&quot;10&quot; fill=&quot;#fff3cd&quot; stroke=&quot;#856404&quot; stroke-width=&quot;2&quot; /&gt;
-              &lt;text x=&quot;70&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;13&quot; font-weight=&quot;800&quot; fill=&quot;#534005&quot;&gt;Ideia bruta&lt;/text&gt;
+              &lt;text x=&quot;70&quot; y=&quot;165&quot; text-anchor=&quot;middle&quot; font-size=&quot;13&quot; font-weight=&quot;800&quot; fill=&quot;#534005&quot;&gt;Ideia bruta&lt;/text&gt;
 
               &lt;!-- Gate de entrada --&gt;
               &lt;path d=&quot;M 240 105 L 320 160 L 240 215 L 160 160 Z&quot; fill=&quot;#e2e3e5&quot; stroke=&quot;#383d41&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot; /&gt;
-              &lt;text x=&quot;240&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#1f2326&quot;&gt;Gate de entrada&lt;/text&gt;
+              &lt;text x=&quot;240&quot; y=&quot;156&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#1f2326&quot;&gt;Gate de entrada&lt;/text&gt;
               &lt;text x=&quot;240&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#1f2326&quot;&gt;Avaliação de negócio&lt;/text&gt;
 
               &lt;!-- Descartados --&gt;
               &lt;rect x=&quot;160&quot; y=&quot;20&quot; width=&quot;160&quot; height=&quot;56&quot; rx=&quot;10&quot; fill=&quot;#f8d7da&quot; stroke=&quot;#721c24&quot; stroke-width=&quot;1.6&quot; /&gt;
-              &lt;text x=&quot;240&quot; y=&quot;44&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#721c24&quot;&gt;Descartados&lt;/text&gt;
-              &lt;text x=&quot;240&quot; y=&quot;62&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#721c24&quot;&gt;Ideias rejeitadas&lt;/text&gt;
+              &lt;text x=&quot;240&quot; y=&quot;42&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#721c24&quot;&gt;Descartados&lt;/text&gt;
+              &lt;text x=&quot;240&quot; y=&quot;60&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#721c24&quot;&gt;Ideias rejeitadas&lt;/text&gt;
 
               &lt;!-- Refinamento de negócio --&gt;
               &lt;rect x=&quot;360&quot; y=&quot;125&quot; width=&quot;170&quot; height=&quot;70&quot; rx=&quot;10&quot; fill=&quot;#d1ecf1&quot; stroke=&quot;#0c5460&quot; stroke-width=&quot;1.8&quot; /&gt;
-              &lt;text x=&quot;445&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#0c3d45&quot;&gt;Refinamento de negócio&lt;/text&gt;
+              &lt;text x=&quot;445&quot; y=&quot;165&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#0c3d45&quot;&gt;Refinamento de negócio&lt;/text&gt;
 
               &lt;!-- Requisito formal --&gt;
               &lt;rect x=&quot;560&quot; y=&quot;125&quot; width=&quot;150&quot; height=&quot;70&quot; rx=&quot;10&quot; fill=&quot;#cce5ff&quot; stroke=&quot;#004085&quot; stroke-width=&quot;1.8&quot; /&gt;
-              &lt;text x=&quot;635&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#002752&quot;&gt;Requisito formal&lt;/text&gt;
+              &lt;text x=&quot;635&quot; y=&quot;165&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#002752&quot;&gt;Requisito formal&lt;/text&gt;
 
               &lt;!-- Refinamento de tecnologia --&gt;
               &lt;rect x=&quot;740&quot; y=&quot;125&quot; width=&quot;170&quot; height=&quot;70&quot; rx=&quot;10&quot; fill=&quot;#d4edda&quot; stroke=&quot;#28a745&quot; stroke-width=&quot;1.8&quot; /&gt;
-              &lt;text x=&quot;825&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;Refinamento de tecnologia&lt;/text&gt;
+              &lt;text x=&quot;825&quot; y=&quot;165&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;Refinamento de tecnologia&lt;/text&gt;
 
               &lt;!-- Gate de saída --&gt;
               &lt;path d=&quot;M 1010 105 L 1095 160 L 1010 215 L 925 160 Z&quot; fill=&quot;#e2e3e5&quot; stroke=&quot;#383d41&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot; /&gt;
-              &lt;text x=&quot;1010&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#1f2326&quot;&gt;Gate de saída&lt;/text&gt;
+              &lt;text x=&quot;1010&quot; y=&quot;156&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#1f2326&quot;&gt;Gate de saída&lt;/text&gt;
               &lt;text x=&quot;1010&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#1f2326&quot;&gt;Alocação em entrega&lt;/text&gt;
 
               &lt;!-- Entrega --&gt;
               &lt;rect x=&quot;1120&quot; y=&quot;125&quot; width=&quot;110&quot; height=&quot;70&quot; rx=&quot;10&quot; fill=&quot;#d4edda&quot; stroke=&quot;#28a745&quot; stroke-width=&quot;2&quot; /&gt;
-              &lt;text x=&quot;1175&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;Alocado em&lt;/text&gt;
-              &lt;text x=&quot;1175&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;entrega&lt;/text&gt;
+              &lt;text x=&quot;1175&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;Alocado em&lt;/text&gt;
+              &lt;text x=&quot;1175&quot; y=&quot;170&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; fill=&quot;#155724&quot;&gt;entrega&lt;/text&gt;
 
               &lt;!-- Backlog --&gt;
               &lt;rect x=&quot;945&quot; y=&quot;240&quot; width=&quot;130&quot; height=&quot;50&quot; rx=&quot;10&quot; fill=&quot;#f8f9fa&quot; stroke=&quot;#6c757d&quot; stroke-width=&quot;1.6&quot; /&gt;
-              &lt;text x=&quot;1010&quot; y=&quot;261&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#343a40&quot;&gt;Não alocados&lt;/text&gt;
-              &lt;text x=&quot;1010&quot; y=&quot;278&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#343a40&quot;&gt;Fica no backlog&lt;/text&gt;
+              &lt;text x=&quot;1010&quot; y=&quot;259&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot; fill=&quot;#343a40&quot;&gt;Não alocados&lt;/text&gt;
+              &lt;text x=&quot;1010&quot; y=&quot;275&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#343a40&quot;&gt;Fica no backlog&lt;/text&gt;
 
               &lt;!-- Conexões --&gt;
               &lt;line x1=&quot;130&quot; y1=&quot;160&quot; x2=&quot;160&quot; y2=&quot;160&quot; stroke=&quot;#1e293b&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
               &lt;line x1=&quot;240&quot; y1=&quot;105&quot; x2=&quot;240&quot; y2=&quot;76&quot; stroke=&quot;#721c24&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
-              &lt;text x=&quot;248&quot; y=&quot;96&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; fill=&quot;#721c24&quot;&gt;Rejeitada&lt;/text&gt;
+              &lt;text x=&quot;248&quot; y=&quot;93&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; fill=&quot;#721c24&quot;&gt;Rejeitada&lt;/text&gt;
               &lt;line x1=&quot;320&quot; y1=&quot;160&quot; x2=&quot;360&quot; y2=&quot;160&quot; stroke=&quot;#0c5460&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
-              &lt;text x=&quot;340&quot; y=&quot;116&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; fill=&quot;#0c5460&quot;&gt;Aprovada&lt;/text&gt;
+              &lt;text x=&quot;354&quot; y=&quot;147&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; fill=&quot;#0c5460&quot;&gt;Aprovada&lt;/text&gt;
               &lt;line x1=&quot;530&quot; y1=&quot;160&quot; x2=&quot;560&quot; y2=&quot;160&quot; stroke=&quot;#1e293b&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
               &lt;line x1=&quot;710&quot; y1=&quot;160&quot; x2=&quot;740&quot; y2=&quot;160&quot; stroke=&quot;#1e293b&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
               &lt;line x1=&quot;910&quot; y1=&quot;160&quot; x2=&quot;925&quot; y2=&quot;160&quot; stroke=&quot;#1e293b&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#fx-arrow)&quot; /&gt;
@@ -1280,6 +1279,7 @@
             &lt;/svg&gt;
         &lt;/div&gt;
       &lt;/section&gt;
+
 
             &lt;section class=&quot;panel-section&quot; aria-labelledby=&quot;cap-heading&quot;&gt;
         &lt;div class=&quot;section-header&quot;&gt;
@@ -2249,6 +2249,356 @@
       });
 
       updateInspector(&quot;Cn-01&quot;);
+    })();
+  &lt;/script&gt;
+  &lt;script&gt;
+    const chapters = [
+      {
+        tabLabel: &#x27;1. Primeiras movimentações&#x27;,
+        leftTitle: &#x27;Caminho da movimentação&#x27;,
+        rightTitle: &#x27;O caixa começa o dia&#x27;,
+        inPlay: &#x27;A loja precisa acompanhar quanto entrou e quanto saiu ao longo do dia.&#x27;,
+        solution: &#x27;Registrar cada movimentação e mostrar o total do dia, calculado pelas entradas menos as saídas.&#x27;,
+        bottomType: &#x27;cards&#x27;,
+        leftCard: {
+          title: &#x27;Entradas e saídas&#x27;,
+          value: &#x27;R$ 100 − R$ 40&#x27;,
+          sub: &#x27;Movimentações da data&#x27;
+        },
+        rightCard: {
+          title: &#x27;Total do dia&#x27;,
+          value: &#x27;R$ 60,00&#x27;,
+          sub: &#x27;Já disponível para consulta&#x27;
+        },
+        renderDiagram: () =&gt; `
+          &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;defs&gt;
+              &lt;marker id=&quot;arr-navy&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;
+                &lt;path d=&quot;M 0 1.2 L 9.5 5 L 0 8.8 z&quot; fill=&quot;#3B557A&quot;/&gt;
+              &lt;/marker&gt;
+            &lt;/defs&gt;
+
+            &lt;!-- Coluna lateral das raias --&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;142&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;line x1=&quot;128&quot; y1=&quot;0&quot; x2=&quot;128&quot; y2=&quot;284&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+            &lt;line x1=&quot;0&quot; y1=&quot;142&quot; x2=&quot;760&quot; y2=&quot;142&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+
+            &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
+            &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
+
+            &lt;!-- Caixa 1: Registra entradas e saídas --&gt;
+            &lt;rect x=&quot;156&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;243&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Registra entradas&lt;/text&gt;
+            &lt;text x=&quot;243&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;e saídas&lt;/text&gt;
+
+            &lt;!-- Caixa 2: Salva os lançamentos --&gt;
+            &lt;rect x=&quot;156&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;243&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Salva os&lt;/text&gt;
+            &lt;text x=&quot;243&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;lançamentos&lt;/text&gt;
+
+            &lt;!-- Caixa 3: Recebe confirmação --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Recebe&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;confirmação&lt;/text&gt;
+
+            &lt;!-- Caixa 4: Calcula o total do dia --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Calcula o total do&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;dia&lt;/text&gt;
+
+            &lt;!-- Setas --&gt;
+            &lt;path d=&quot;M 243 104 L 243 178&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy)&quot;/&gt;
+            &lt;path d=&quot;M 330 196 L 490 196 L 490 71 L 542 71&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy)&quot;/&gt;
+            &lt;path d=&quot;M 330 232 L 542 232&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy)&quot;/&gt;
+          &lt;/svg&gt;
+        `
+      },
+      {
+        tabLabel: &#x27;2. Venda ainda fora do total&#x27;,
+        leftTitle: &#x27;Caminho da movimentação&#x27;,
+        rightTitle: &#x27;A venda foi salva. O total ainda mostra R$ 60.&#x27;,
+        inPlay: &#x27;A pessoa no caixa já recebeu a confirmação da venda de R$ 10, mas ainda vê R$ 60 na consulta. Ela precisa saber se deve registrar a venda de novo.&#x27;,
+        solution: &#x27;A confirmação mostra que a venda já está registrada. Quando o sistema conseguir atualizar o total, ele passa de R$ 60 para R$ 70, contando a venda uma única vez.&#x27;,
+        bottomType: &#x27;cards&#x27;,
+        leftCard: {
+          title: &#x27;Venda salva&#x27;,
+          value: &#x27;R$ 10,00&#x27;,
+          sub: &#x27;Registro confirmado&#x27;
+        },
+        rightCard: {
+          title: &#x27;Último total calculado&#x27;,
+          value: &#x27;R$ 60,00&#x27;,
+          sub: &#x27;Venda de R$ 10 ainda não incluída&#x27;
+        },
+        renderDiagram: () =&gt; `
+          &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;defs&gt;
+              &lt;marker id=&quot;arr-navy-2&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;
+                &lt;path d=&quot;M 0 1.2 L 9.5 5 L 0 8.8 z&quot; fill=&quot;#3B557A&quot;/&gt;
+              &lt;/marker&gt;
+            &lt;/defs&gt;
+
+            &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;142&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;line x1=&quot;128&quot; y1=&quot;0&quot; x2=&quot;128&quot; y2=&quot;284&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+            &lt;line x1=&quot;0&quot; y1=&quot;142&quot; x2=&quot;760&quot; y2=&quot;142&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+
+            &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
+            &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
+
+            &lt;!-- Caixa 1: Registra venda de R$ 10 --&gt;
+            &lt;rect x=&quot;148&quot; y=&quot;38&quot; width=&quot;180&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;238&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Registra venda de&lt;/text&gt;
+            &lt;text x=&quot;238&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;R$ 10&lt;/text&gt;
+
+            &lt;!-- Caixa 2 (Destaque Âmbar): Salva a venda e guarda os dados para atualizar o total --&gt;
+            &lt;rect x=&quot;148&quot; y=&quot;176&quot; width=&quot;180&quot; height=&quot;74&quot; rx=&quot;12&quot; fill=&quot;#FFF4DC&quot; stroke=&quot;#B87A14&quot; stroke-width=&quot;1.8&quot;/&gt;
+            &lt;text x=&quot;238&quot; y=&quot;199&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Salva a venda e guarda&lt;/text&gt;
+            &lt;text x=&quot;238&quot; y=&quot;216&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;os dados para atualizar&lt;/text&gt;
+            &lt;text x=&quot;238&quot; y=&quot;233&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;o total&lt;/text&gt;
+
+            &lt;!-- Caixa 3: Recebe confirmação --&gt;
+            &lt;rect x=&quot;580&quot; y=&quot;38&quot; width=&quot;162&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;661&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Recebe&lt;/text&gt;
+            &lt;text x=&quot;661&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;confirmação&lt;/text&gt;
+
+            &lt;!-- Caixa 4: Venda aguarda entrar no total --&gt;
+            &lt;rect x=&quot;364&quot; y=&quot;180&quot; width=&quot;146&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;437&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Venda aguarda&lt;/text&gt;
+            &lt;text x=&quot;437&quot; y=&quot;226&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;entrar no total&lt;/text&gt;
+
+            &lt;!-- Caixa 5: Inclui a venda no total --&gt;
+            &lt;rect x=&quot;598&quot; y=&quot;180&quot; width=&quot;144&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;670&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Inclui a venda&lt;/text&gt;
+            &lt;text x=&quot;670&quot; y=&quot;226&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;no total&lt;/text&gt;
+
+            &lt;!-- Setas (passando estritamente pelos corredores livres sem cruzar nenhuma caixa) --&gt;
+            &lt;path d=&quot;M 238 104 L 238 174&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
+            &lt;path d=&quot;M 328 194 L 346 194 L 346 71 L 578 71&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
+            &lt;path d=&quot;M 328 222 L 362 222&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
+            &lt;path d=&quot;M 510 213 L 596 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
+
+            &lt;!-- Rótulo na saída da espera antes de &quot;Inclui a venda no total&quot; --&gt;
+            &lt;text x=&quot;554&quot; y=&quot;238&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; fill=&quot;#7A5416&quot;&gt;Quando o envio&lt;/text&gt;
+            &lt;text x=&quot;554&quot; y=&quot;252&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; fill=&quot;#7A5416&quot;&gt;voltar&lt;/text&gt;
+          &lt;/svg&gt;
+        `
+      },
+      {
+        tabLabel: &#x27;3. Envio retomado&#x27;,
+        leftTitle: &#x27;Caminho da movimentação&#x27;,
+        rightTitle: &#x27;O envio volta a funcionar&#x27;,
+        inPlay: &#x27;A venda já foi confirmada, mas ainda precisa chegar à área que calcula o total do dia.&#x27;,
+        solution: &#x27;Retomar o envio do aviso guardado e encaminhar a mesma venda para o cálculo.&#x27;,
+        bottomType: &#x27;cards&#x27;,
+        leftCard: {
+          title: &#x27;Venda enviada&#x27;,
+          value: &#x27;R$ 10,00&#x27;,
+          sub: &#x27;Registro já confirmado&#x27;
+        },
+        rightCard: {
+          title: &#x27;Último total calculado&#x27;,
+          value: &#x27;R$ 60,00&#x27;,
+          sub: &#x27;Ainda aguarda a aplicação da venda&#x27;
+        },
+        renderDiagram: () =&gt; `
+          &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;defs&gt;
+              &lt;marker id=&quot;arr-navy-3&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;
+                &lt;path d=&quot;M 0 1.2 L 9.5 5 L 0 8.8 z&quot; fill=&quot;#3B557A&quot;/&gt;
+              &lt;/marker&gt;
+            &lt;/defs&gt;
+
+            &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;142&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;line x1=&quot;128&quot; y1=&quot;0&quot; x2=&quot;128&quot; y2=&quot;284&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+            &lt;line x1=&quot;0&quot; y1=&quot;142&quot; x2=&quot;760&quot; y2=&quot;142&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+
+            &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
+            &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
+
+            &lt;!-- Caixa superior direita: Mantém a venda registrada --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Mantém a venda&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;registrada&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 1: Identifica o aviso pendente --&gt;
+            &lt;rect x=&quot;148&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;235&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Identifica o aviso&lt;/text&gt;
+            &lt;text x=&quot;235&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;pendente&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 2 (Destaque Âmbar): Envia o aviso guardado --&gt;
+            &lt;rect x=&quot;346&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#FFF4DC&quot; stroke=&quot;#B87A14&quot; stroke-width=&quot;1.8&quot;/&gt;
+            &lt;text x=&quot;433&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Envia o aviso&lt;/text&gt;
+            &lt;text x=&quot;433&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;guardado&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 3: Recebe a movimentação --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Recebe a&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;movimentação&lt;/text&gt;
+
+            &lt;!-- Setas horizontais --&gt;
+            &lt;path d=&quot;M 322 213 L 344 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-3)&quot;/&gt;
+            &lt;path d=&quot;M 520 213 L 542 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-3)&quot;/&gt;
+          &lt;/svg&gt;
+        `
+      },
+      {
+        tabLabel: &#x27;4. Total atualizado&#x27;,
+        leftTitle: &#x27;Caminho da movimentação&#x27;,
+        rightTitle: &#x27;A venda entrou no total&#x27;,
+        inPlay: &#x27;Se a mesma movimentação chegar de novo, contá-la duas vezes deixaria o total incorreto.&#x27;,
+        solution: &#x27;Incluir a venda uma única vez e mostrar R$ 70 na consulta. Uma nova entrega da mesma venda mantém esse valor.&#x27;,
+        bottomType: &#x27;cards&#x27;,
+        leftCard: {
+          title: &#x27;Entrada aplicada&#x27;,
+          value: &#x27;R$ 10,00&#x27;,
+          sub: &#x27;Contabilizada uma única vez&#x27;
+        },
+        rightCard: {
+          title: &#x27;Novo total do dia&#x27;,
+          value: &#x27;R$ 70,00&#x27;,
+          sub: &#x27;Disponível para consulta&#x27;
+        },
+        renderDiagram: () =&gt; `
+          &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;defs&gt;
+              &lt;marker id=&quot;arr-navy-4&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;
+                &lt;path d=&quot;M 0 1.2 L 9.5 5 L 0 8.8 z&quot; fill=&quot;#3B557A&quot;/&gt;
+              &lt;/marker&gt;
+            &lt;/defs&gt;
+
+            &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;142&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;line x1=&quot;128&quot; y1=&quot;0&quot; x2=&quot;128&quot; y2=&quot;284&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+            &lt;line x1=&quot;0&quot; y1=&quot;142&quot; x2=&quot;760&quot; y2=&quot;142&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+
+            &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
+            &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
+
+            &lt;!-- Caixa superior direita: Confere o novo total --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Confere o novo&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;total&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 1: Recebe a movimentação --&gt;
+            &lt;rect x=&quot;148&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;235&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Recebe a&lt;/text&gt;
+            &lt;text x=&quot;235&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;movimentação&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 2: Contabiliza a venda uma vez --&gt;
+            &lt;rect x=&quot;346&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;433&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Contabiliza a&lt;/text&gt;
+            &lt;text x=&quot;433&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;venda uma vez&lt;/text&gt;
+
+            &lt;!-- Caixa inferior 3: Atualiza o total consultado --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Atualiza o total&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;consultado&lt;/text&gt;
+
+            &lt;!-- Setas --&gt;
+            &lt;path d=&quot;M 322 213 L 344 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-4)&quot;/&gt;
+            &lt;path d=&quot;M 520 213 L 542 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-4)&quot;/&gt;
+            &lt;path d=&quot;M 631 180 L 631 106&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-4)&quot;/&gt;
+          &lt;/svg&gt;
+        `
+      },
+      {
+        tabLabel: &#x27;5. Exportar relatório&#x27;,
+        leftTitle: &#x27;Caminho do relatório&#x27;,
+        rightTitle: &#x27;Exportar relatório&#x27;,
+        inPlay: &#x27;Quem confere o caixa precisa saber se os totais do arquivo batem com as entradas e saídas detalhadas.&#x27;,
+        solution: &#x27;Entregar um arquivo CSV com os lançamentos do período e os totais por dia, calculados a partir dos mesmos registros.&#x27;,
+        bottomType: &#x27;ledger&#x27;,
+        renderDiagram: () =&gt; `
+          &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;defs&gt;
+              &lt;marker id=&quot;arr-navy-5&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8.5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;
+                &lt;path d=&quot;M 0 1.2 L 9.5 5 L 0 8.8 z&quot; fill=&quot;#3B557A&quot;/&gt;
+              &lt;/marker&gt;
+            &lt;/defs&gt;
+
+            &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;rect x=&quot;0&quot; y=&quot;142&quot; width=&quot;128&quot; height=&quot;142&quot; fill=&quot;#E3ECFA&quot;/&gt;
+            &lt;line x1=&quot;128&quot; y1=&quot;0&quot; x2=&quot;128&quot; y2=&quot;284&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+            &lt;line x1=&quot;0&quot; y1=&quot;142&quot; x2=&quot;760&quot; y2=&quot;142&quot; stroke=&quot;#9BB2D1&quot; stroke-width=&quot;1.2&quot;/&gt;
+
+            &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
+            &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
+
+            &lt;!-- Caixa superior esquerda: Escolhe o período --&gt;
+            &lt;rect x=&quot;156&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;243&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Escolhe o período&lt;/text&gt;
+
+            &lt;!-- Caixa inferior esquerda: Lê os lançamentos do período --&gt;
+            &lt;rect x=&quot;156&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;243&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Lê os lançamentos&lt;/text&gt;
+            &lt;text x=&quot;243&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;do período&lt;/text&gt;
+
+            &lt;!-- Caixa inferior direita: Gera detalhes e totais no CSV --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Gera detalhes e&lt;/text&gt;
+            &lt;text x=&quot;631&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;totais no CSV&lt;/text&gt;
+
+            &lt;!-- Caixa superior direita: Baixa o relatório --&gt;
+            &lt;rect x=&quot;544&quot; y=&quot;38&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;631&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Baixa o relatório&lt;/text&gt;
+
+            &lt;!-- Setas --&gt;
+            &lt;path d=&quot;M 243 104 L 243 178&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-5)&quot;/&gt;
+            &lt;path d=&quot;M 330 213 L 542 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-5)&quot;/&gt;
+            &lt;path d=&quot;M 631 180 L 631 106&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-5)&quot;/&gt;
+          &lt;/svg&gt;
+        `
+      }
+    ];
+
+    (function () {
+      var st = { i: 0 };
+      var root = document.getElementById(&#x27;st-root&#x27;);
+      function $(id) { return document.getElementById(id); }
+      function render() {
+        var ch = chapters[st.i];
+        $(&#x27;st-tabs&#x27;).innerHTML = chapters.map(function (item, idx) {
+          return &#x27;&lt;button type=&quot;button&quot; class=&quot;st-tab&#x27; + (idx === st.i ? &#x27; on&#x27; : &#x27;&#x27;) + &#x27;&quot; data-i=&quot;&#x27; + idx + &#x27;&quot;&gt;&#x27; + item.tabLabel + &#x27;&lt;/button&gt;&#x27;;
+        }).join(&#x27;&#x27;);
+        $(&#x27;st-left-title&#x27;).textContent = ch.leftTitle;
+        $(&#x27;st-diagram&#x27;).innerHTML = ch.renderDiagram();
+        if (ch.bottomType === &#x27;cards&#x27;) {
+          $(&#x27;st-bottom&#x27;).innerHTML = &#x27;&lt;div class=&quot;st-cards&quot;&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-card st-card-g&quot;&gt;&lt;div class=&quot;st-card-t&quot;&gt;&#x27; + ch.leftCard.title + &#x27;&lt;/div&gt;&lt;div class=&quot;st-card-v&quot;&gt;&#x27; + ch.leftCard.value + &#x27;&lt;/div&gt;&lt;div class=&quot;st-card-s&quot;&gt;&#x27; + ch.leftCard.sub + &#x27;&lt;/div&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-card st-card-b&quot;&gt;&lt;div class=&quot;st-card-t&quot;&gt;&#x27; + ch.rightCard.title + &#x27;&lt;/div&gt;&lt;div class=&quot;st-card-v&quot;&gt;&#x27; + ch.rightCard.value + &#x27;&lt;/div&gt;&lt;div class=&quot;st-card-s&quot;&gt;&#x27; + ch.rightCard.sub + &#x27;&lt;/div&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;/div&gt;&#x27;;
+        } else {
+          $(&#x27;st-bottom&#x27;).innerHTML = &#x27;&lt;div class=&quot;st-ledger&quot;&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-ledger-t&quot;&gt;Movimentações no relatório&lt;/div&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-ledger-row&quot;&gt;&lt;span&gt;Venda inicial&lt;/span&gt;&lt;span&gt;Entrada&lt;/span&gt;&lt;span&gt;R$ 100,00&lt;/span&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-ledger-row&quot;&gt;&lt;span&gt;Saída registrada&lt;/span&gt;&lt;span&gt;Saída&lt;/span&gt;&lt;span&gt;R$ 40,00&lt;/span&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-ledger-row&quot;&gt;&lt;span&gt;Nova venda&lt;/span&gt;&lt;span&gt;Entrada&lt;/span&gt;&lt;span&gt;R$ 10,00&lt;/span&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;div class=&quot;st-ledger-foot&quot;&gt;&lt;span&gt;Entradas R$ 110,00 • Saídas R$ 40,00&lt;/span&gt;&lt;span&gt;Movimento líquido: R$ 70,00&lt;/span&gt;&lt;/div&gt;&#x27; +
+            &#x27;&lt;/div&gt;&#x27;;
+        }
+        $(&#x27;st-right&#x27;).innerHTML = &#x27;&lt;h2 class=&quot;st-r-title&quot;&gt;&#x27; + ch.rightTitle + &#x27;&lt;/h2&gt;&#x27; +
+          &#x27;&lt;h3 class=&quot;st-r-h&quot;&gt;O que está em jogo&lt;/h3&gt;&lt;p class=&quot;st-r-p&quot;&gt;&#x27; + ch.inPlay + &#x27;&lt;/p&gt;&#x27; +
+          &#x27;&lt;h3 class=&quot;st-r-h&quot;&gt;O que esperamos da solução&lt;/h3&gt;&lt;p class=&quot;st-r-p&quot;&gt;&#x27; + ch.solution + &#x27;&lt;/p&gt;&#x27;;
+        $(&#x27;st-counter&#x27;).textContent = &#x27;Capítulo &#x27; + (st.i + 1) + &#x27; de &#x27; + chapters.length;
+        $(&#x27;st-prev&#x27;).classList.toggle(&#x27;hidden&#x27;, st.i === 0);
+        var last = st.i === chapters.length - 1;
+        $(&#x27;st-next&#x27;).classList.toggle(&#x27;hidden&#x27;, last);
+        $(&#x27;st-end&#x27;).classList.toggle(&#x27;hidden&#x27;, !last);
+      }
+      $(&#x27;st-tabs&#x27;).addEventListener(&#x27;click&#x27;, function (e) {
+        var b = e.target.closest(&#x27;[data-i]&#x27;); if (!b) return;
+        st.i = Number(b.dataset.i); render();
+      });
+      $(&#x27;st-prev&#x27;).addEventListener(&#x27;click&#x27;, function () { if (st.i &gt; 0) { st.i--; render(); } });
+      $(&#x27;st-next&#x27;).addEventListener(&#x27;click&#x27;, function () { if (st.i &lt; chapters.length - 1) { st.i++; render(); } });
+      root.addEventListener(&#x27;keydown&#x27;, function (e) {
+        if (e.key === &#x27;ArrowRight&#x27; &amp;&amp; st.i &lt; chapters.length - 1) { st.i++; render(); }
+        else if (e.key === &#x27;ArrowLeft&#x27; &amp;&amp; st.i &gt; 0) { st.i--; render(); }
+      });
+      render();
     })();
   &lt;/script&gt;
 &lt;/body&gt;
