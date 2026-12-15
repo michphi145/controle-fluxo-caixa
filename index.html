@@ -1140,13 +1140,12 @@
 
     &lt;main&gt;
       &lt;!-- SEÇÃO 1: CONTEXTO + AS-IS VS TO-BE + DIAGRAMA DE CONTEXTO E ESCOPO --&gt;
-      &lt;section class=&quot;panel-section&quot; aria-labelledby=&quot;ctx-heading&quot;&gt;
+      &lt;section class=&quot;panel-section&quot; aria-label=&quot;Contexto estratégico&quot;&gt;
         &lt;div class=&quot;section-header&quot;&gt;
           &lt;div&gt;
             &lt;span class=&quot;section-step-tag&quot;&gt;1 &amp;bull; Contexto Estratégico e Fronteiras&lt;/span&gt;
-            &lt;h2 id=&quot;ctx-heading&quot; class=&quot;section-title&quot;&gt;Por que o Controle de Caixa precisa mudar&lt;/h2&gt;
           &lt;/div&gt;
-          &lt;p class=&quot;section-desc&quot;&gt;Diagnóstico operacional, transição arquitetural e delimitação explícita de escopo.&lt;/p&gt;
+          &lt;p class=&quot;section-desc&quot;&gt;Diagnóstico inicial e operacional e delimitação de escopo.&lt;/p&gt;
         &lt;/div&gt;
 
         &lt;div class=&quot;context-grid&quot;&gt;
@@ -3605,7 +3604,40 @@
     .btn-mode[aria-pressed=&quot;true&quot;], .btn-audience[aria-pressed=&quot;true&quot;] {
       background-color:rgba(4,120,87,.5); border-color:#6ee7b7; color:#f8fafc; box-shadow:none;
     }
-  &lt;/style&gt;
+  
+    /* Bloco de contexto da arquitetura (entre o título e a Visão 1) */
+    .ctxa{max-width:none;width:100%;box-sizing:border-box;margin:18px auto 0;padding:24px 28px;background:#fff;border:1px solid #CBD8EC;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:#1E2E4A;font-size:14px;line-height:1.6;text-align:left}
+    .ctxa-head{text-align:center;max-width:760px;margin:0 auto}
+    .ctxa-kicker{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#1246D6}
+    .ctxa-title{font-size:24px;font-weight:800;color:#0F1F3D;margin:6px 0 0;line-height:1.3}
+    .ctxa-sub{font-size:15px;color:#3B5070;margin:4px 0 0}
+    .ctxa-block{margin-top:24px;padding-top:20px;border-top:1px solid #E6EEF9}
+    .ctxa-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#52688A;text-align:center;margin-bottom:14px}
+    .ctxa-grid3{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+    .ctxa-card{border:2px solid;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;height:100%}
+    .ctxa-card-head{color:#fff;padding:10px 16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+    .ctxa-card-body{padding:16px;display:flex;gap:14px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:#1E2E4A}
+    .ctxa-ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+    .ctxa-ico svg{width:20px;height:20px}
+    .ctxa-conn{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px;max-width:230px}
+    .ctxa-conn-row{display:flex;align-items:center;gap:8px;color:#1246D6;margin-bottom:6px}
+    .ctxa-conn-box{width:36px;height:36px;border-radius:12px;background:#F4F7FB;border:1px solid #CBD8EC;display:flex;align-items:center;justify-content:center;color:#1246D6}
+    .ctxa-conn-box svg{width:20px;height:20px}
+    .ctxa-conn-title{font-size:12px;font-weight:800;color:#0F1F3D}
+    .ctxa-conn-text{font-size:11.5px;color:#3B5070;line-height:1.35;margin-top:2px}
+    .ctxa-grid3b{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .ctxa-tile{border:1px solid;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+    .ctxa-tile-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+    .ctxa-tile-ico svg{width:20px;height:20px}
+    .ctxa-tile-title{font-size:12px;font-weight:800;color:#0F1F3D;text-transform:uppercase}
+    .ctxa-tile p{font-size:12px;color:#3B5070;line-height:1.55;margin:4px 0 0}
+    .ctxa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ctxa-impact{border:1px solid;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.55;color:#1E2E4A}
+    .ctxa-impact-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid;display:flex;align-items:center;justify-content:center}
+    .ctxa-impact-ico svg{width:20px;height:20px}
+    .ctxa-foot{margin-top:20px;background:#F4F7FB;border:1px solid #DCE6F5;border-radius:12px;padding:10px 16px;text-align:center;font-size:13px;font-weight:500;color:#1E2E4A}
+    @media (max-width:900px){.ctxa-grid3,.ctxa-grid3b,.ctxa-grid2{grid-template-columns:1fr}}
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;container&quot;&gt;
@@ -3633,6 +3665,87 @@
         &lt;span class=&quot;keyboard-hint&quot;&gt;Navegue pelas raias BPMN com &lt;kbd&gt;&amp;larr;&lt;/kbd&gt; e &lt;kbd&gt;&amp;rarr;&lt;/kbd&gt;&lt;/span&gt;
       &lt;/div&gt;
     &lt;/header&gt;
+
+    &lt;!-- Contexto da Arquitetura (entre o título e a Visão 1) --&gt;
+    &lt;section class=&quot;ctxa&quot; aria-labelledby=&quot;ctxa-title&quot;&gt;
+      &lt;div class=&quot;ctxa-head&quot;&gt;
+        &lt;h2 class=&quot;ctxa-title&quot; id=&quot;ctxa-title&quot; style=&quot;margin-bottom:10px&quot;&gt;Microsserviços Desacoplados&lt;/h2&gt;
+      &lt;/div&gt;
+        &lt;p class=&quot;ctxa-sub&quot; style=&quot;text-align:left;margin:0 0 0.75rem 0;line-height:1.58&quot;&gt;Para atender às necessidades do negócio, a solução divide a operação em dois serviços independentes:&lt;/p&gt;
+        &lt;ul class=&quot;ctxa-sub&quot; style=&quot;list-style:disc;padding-left:20px;margin:0 0 0.75rem 0;text-align:left&quot;&gt;
+          &lt;li style=&quot;margin:6px 0&quot;&gt;&lt;strong&gt;Lançamentos:&lt;/strong&gt; registra cada movimentação.&lt;/li&gt;
+          &lt;li style=&quot;margin:6px 0&quot;&gt;&lt;strong&gt;Consolidação:&lt;/strong&gt; calcula o saldo diário e gera, quando solicitado, o relatório para consulta.&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;p class=&quot;ctxa-sub&quot; style=&quot;text-align:left;margin:0 0 0.75rem 0;line-height:1.58&quot;&gt;Saldo consolidado e exportação permanecem juntos porque compartilham os mesmos dados e regras de cálculo, e separá-los apenas duplicaria a lógica, sem isolar falhas nem atender a escalas diferentes.&lt;/p&gt;
+        &lt;p class=&quot;ctxa-sub&quot; style=&quot;text-align:left;margin:0 0 0.75rem 0;line-height:1.58&quot;&gt;Cada serviço opera com o seu próprio banco de dados, independente do outro.&lt;/p&gt;
+
+      &lt;div class=&quot;ctxa-block&quot;&gt;
+        &lt;div class=&quot;ctxa-tile&quot; style=&quot;background:#F8FAFD;border-color:#DCE6F5;padding:1rem 1.25rem;margin-bottom:14px;&quot;&gt;
+          &lt;p class=&quot;ctxa-sub&quot; style=&quot;text-align:left;margin:0;line-height:1.6;font-size:0.95rem&quot;&gt;&lt;strong&gt;CQRS&lt;/strong&gt; é um padrão que separa as operações que alteram dados das consultas que apenas leem esses dados.&lt;br&gt;No caixa, registrar uma movimentação e consultar o total do dia são operações com responsabilidades diferentes.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;ctxa-grid3&quot;&gt;
+          &lt;div class=&quot;ctxa-card&quot; style=&quot;border-color:#1246D6;&quot;&gt;
+            &lt;div class=&quot;ctxa-card-head&quot; style=&quot;background:#1246D6;&quot;&gt;Comandos (Escrita) • Serviço de Lançamentos&lt;/div&gt;
+            &lt;div class=&quot;ctxa-card-body&quot;&gt;
+              &lt;div class=&quot;ctxa-ico&quot; style=&quot;background:#EEF3FE;color:#1246D6;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+              &lt;p&gt;O serviço de Lançamentos registra cada entrada ou saída. A confirmação chega ao caixa assim que a movimentação e os dados necessários para atualizar o total são salvos juntos.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;ctxa-conn&quot;&gt;
+            &lt;div class=&quot;ctxa-conn-row&quot;&gt;
+              &lt;div class=&quot;ctxa-conn-box&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+              &lt;svg width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M13 7l5 5m0 0l-5 5m5-5H6&quot;/&gt;&lt;/svg&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;ctxa-conn-title&quot;&gt;Fluxo Assíncrono (Outbox)&lt;/div&gt;
+            &lt;p class=&quot;ctxa-conn-text&quot;&gt;Depois da confirmação, o sistema envia dados em segundo plano, sem prender o atendimento, para a consolidação. Se o envio atrasar, os dados ficam guardados para uma nova tentativa.&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;ctxa-card&quot; style=&quot;border-color:#147A4E;&quot;&gt;
+            &lt;div class=&quot;ctxa-card-head&quot; style=&quot;background:#147A4E;&quot;&gt;Consultas (Leitura) • Serviço de Consolidação&lt;/div&gt;
+            &lt;div class=&quot;ctxa-card-body&quot;&gt;
+              &lt;div class=&quot;ctxa-ico&quot; style=&quot;background:#EAF7F0;color:#147A4E;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+              &lt;p&gt;A Consolidação calcula as entradas e as saídas por data (ou datas selecionadas) e disponibiliza o resultado para consulta.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;ctxa-block&quot;&gt;
+        &lt;div class=&quot;ctxa-label&quot;&gt;Tratamento Lógico de Falhas&lt;/div&gt;
+        &lt;div class=&quot;ctxa-grid3b&quot;&gt;
+          &lt;div class=&quot;ctxa-tile&quot; style=&quot;background:#F8FAFD;border-color:#DCE6F5;&quot;&gt;
+            &lt;div class=&quot;ctxa-tile-ico&quot; style=&quot;background:#EEF3FE;color:#1246D6;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;ctxa-tile-title&quot;&gt;1. Retry (Retentativas)&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Falha temporária:&lt;/strong&gt; Reenvia automaticamente em intervalos crescentes para superar instabilidades rápidas.&lt;/p&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ctxa-tile&quot; style=&quot;background:#FFFDF7;border-color:#F2DFB6;&quot;&gt;
+            &lt;div class=&quot;ctxa-tile-ico&quot; style=&quot;background:#FFF4DC;color:#9E6208;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M13 10V3L4 14h7v7l9-11h-7z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;ctxa-tile-title&quot;&gt;2. Circuit Breaker (Disjuntor)&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Falha persistente:&lt;/strong&gt; Pausa novos envios temporariamente quando detecta indisponibilidade contínua, poupando recursos.&lt;/p&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ctxa-tile&quot; style=&quot;background:#FFF9F9;border-color:#F3D1D1;&quot;&gt;
+            &lt;div class=&quot;ctxa-tile-ico&quot; style=&quot;background:#FDECEC;color:#B91C1C;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;ctxa-tile-title&quot;&gt;3. DLQ — Dead Letter Queue&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Falha definitiva:&lt;/strong&gt; Isola mensagens que falharam após todas as tentativas em uma fila de contingência para análise, sem travar o sistema.&lt;/p&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;ctxa-block&quot;&gt;
+        &lt;div class=&quot;ctxa-label&quot;&gt;Impacto no Negócio &amp;amp; Escala sob Demanda&lt;/div&gt;
+        &lt;div class=&quot;ctxa-grid2&quot;&gt;
+          &lt;div class=&quot;ctxa-impact&quot; style=&quot;background:#F4F7FB;border-color:#DCE6F5;&quot;&gt;
+            &lt;div class=&quot;ctxa-impact-ico&quot; style=&quot;border-color:#DCE6F5;color:#1246D6;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;p&gt;&lt;strong&gt;Isolamento de Falhas:&lt;/strong&gt; Se o consolidado ou a fila ficarem indisponíveis, o caixa continua operando normalmente.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ctxa-impact&quot; style=&quot;background:#F2FBF6;border-color:#CBEAD8;&quot;&gt;
+            &lt;div class=&quot;ctxa-impact-ico&quot; style=&quot;border-color:#CBEAD8;color:#147A4E;&quot;&gt;&lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M13 7h8m0 0v8m0-8l-8 8-4-4-6 6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;p&gt;&lt;strong&gt;Escalabilidade sob Demanda:&lt;/strong&gt; O ambiente expande ou reduz recursos conforme o volume (como reforçar a consulta nos picos sem onerar o caixa).&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;ctxa-foot&quot;&gt;Esta página demonstra como o sistema se comporta em cada um desses cenários de falha.&lt;/div&gt;
+    &lt;/section&gt;
+
 
     &lt;main&gt;
       &lt;!-- ====================================================================
