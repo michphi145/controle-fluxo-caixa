@@ -344,7 +344,7 @@
 
     @media (min-width: 1060px) {
       .context-grid {
-        grid-template-columns: 45fr 55fr;
+        grid-template-columns: 1fr;
         gap: 1.6rem;
       }
     }
@@ -1156,22 +1156,15 @@
         &lt;div class=&quot;context-grid&quot;&gt;
           &lt;div&gt;
             &lt;div class=&quot;ctx-block&quot;&gt;
-              &lt;p&gt;Hoje o controle de caixa não garante a rastreabilidade dos lançamentos nem a consulta por período. Também não oferece uma visão consolidada do saldo diário.&lt;/p&gt;
-              &lt;p&gt;No pico, o consolidado recebe &lt;strong&gt;50 consultas por segundo&lt;/strong&gt;, com no máximo &lt;strong&gt;5% de perda&lt;/strong&gt;. O registro de lançamentos não pode parar quando o consolidado estiver fora do ar.&lt;/p&gt;
-              &lt;p&gt;&lt;strong&gt;Solução proposta:&lt;/strong&gt; dois serviços separados. O serviço de &lt;strong&gt;Lançamentos&lt;/strong&gt; registra créditos e débitos. O serviço de &lt;strong&gt;Consolidação&lt;/strong&gt; calcula o movimento líquido diário. Os dois se comunicam por eventos, então a gravação não espera pela consulta.&lt;/p&gt;
-              &lt;p&gt;&lt;strong&gt;Escopo:&lt;/strong&gt; entradas e saídas, consulta por período, movimento líquido diário e exportação em CSV. Ficam fora do escopo pagamentos, estoque, processo de vendas e conciliação bancária.&lt;/p&gt;
+              &lt;p&gt;Um comerciante começa o dia registrando cada movimentação da loja: o dinheiro que entra, o que sai. Cada crédito e cada débito precisa ficar lançado, porque é com eles que ele acompanha o fluxo de caixa.&lt;/p&gt;
+              &lt;p&gt;Ao longo do dia, ele também quer saber quanto a loja tem no total. Para isso, precisa de um relatório com o &lt;strong&gt;saldo diário consolidado&lt;/strong&gt;, que reúne tudo o que entrou e saiu.&lt;/p&gt;
+              &lt;p&gt;O movimento, porém, não é uniforme. Em dias de pico, muitas consultas ao consolidado chegam ao mesmo tempo: &lt;strong&gt;50 requisições por segundo&lt;/strong&gt;, com no máximo &lt;strong&gt;5% de perda&lt;/strong&gt;. Mesmo nesses momentos, o registro não pode parar. Se o consolidado cair, o caixa continua lançando créditos e débitos normalmente.&lt;/p&gt;
+              &lt;p&gt;Para isso, separar os dois serviços que realizam essa tarefa, como lançamentos e consolidado, possibilita trocar ou evoluir cada um de forma independente, com impacto mínimo no andamento do negócio.&lt;/p&gt;
+              &lt;p&gt;Por meio da descoberta foi identificado a necessidade de um serviço que realize extração do relatório para que o negócio tenha mais controle sobre os lançamentos consolidados. Separar o relatório em um serviço próprio traz dois benefícios. O primeiro é isolar falhas: se o consolidado cair, o registro de lançamentos segue funcionando. O segundo é escala: o pico de consultas pode receber mais capacidade no consolidado, sem pesar sobre o registro das movimentações.&lt;/p&gt;
+              &lt;p&gt;Assim, o caixa não depende do relatório para continuar funcionando.&lt;/p&gt;
+              &lt;p&gt;&lt;strong&gt;Escopo:&lt;/strong&gt; lançamentos de débitos e créditos e saldo diário consolidado.&lt;/p&gt;
             &lt;/div&gt;
 
-            &lt;div class=&quot;mvp-compare&quot;&gt;
-              &lt;div class=&quot;mvp-box mvp1&quot;&gt;
-                &lt;span class=&quot;mvp-box-tag&quot;&gt;Entrega &amp;bull; MVP1&lt;/span&gt;
-                &lt;p&gt;Entregue como solução implementada, com critérios de carga definidos.&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;mvp-box mvp2&quot;&gt;
-                &lt;span class=&quot;mvp-box-tag&quot;&gt;Entrega &amp;bull; MVP2&lt;/span&gt;
-                &lt;p&gt;Entregue apenas como plano de implementação, sem execução.&lt;/p&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
           &lt;/div&gt;
 
         &lt;/div&gt;
@@ -1279,7 +1272,6 @@
             &lt;/svg&gt;
         &lt;/div&gt;
       &lt;/section&gt;
-
 
             &lt;section class=&quot;panel-section&quot; aria-labelledby=&quot;cap-heading&quot;&gt;
         &lt;div class=&quot;section-header&quot;&gt;
@@ -1477,7 +1469,6 @@
           &lt;/div&gt;
           &lt;p class=&quot;section-desc&quot;&gt;Filtre por capacidade ou visualize a matriz completa com critérios de aceite e mecanismos de validação.&lt;/p&gt;
         &lt;/div&gt;
-
 
         &lt;div class=&quot;cap-support-wrap&quot; style=&quot;margin:0 0 1.35rem&quot;&gt;
         &lt;figure class=&quot;cap-support-fig&quot; style=&quot;margin:0 0 1.35rem&quot;&gt;
@@ -2255,6 +2246,7 @@
     const chapters = [
       {
         tabLabel: &#x27;1. Primeiras movimentações&#x27;,
+        subtitle: &#x27;Do registro das movimentações à conferência do relatório&#x27;,
         leftTitle: &#x27;Caminho da movimentação&#x27;,
         rightTitle: &#x27;O caixa começa o dia&#x27;,
         inPlay: &#x27;A loja precisa acompanhar quanto entrou e quanto saiu ao longo do dia.&#x27;,
@@ -2316,20 +2308,21 @@
       },
       {
         tabLabel: &#x27;2. Venda ainda fora do total&#x27;,
-        leftTitle: &#x27;Caminho da movimentação&#x27;,
-        rightTitle: &#x27;A venda foi salva. O total ainda mostra R$ 60.&#x27;,
-        inPlay: &#x27;A pessoa no caixa já recebeu a confirmação da venda de R$ 10, mas ainda vê R$ 60 na consulta. Ela precisa saber se deve registrar a venda de novo.&#x27;,
-        solution: &#x27;A confirmação mostra que a venda já está registrada. Quando o sistema conseguir atualizar o total, ele passa de R$ 60 para R$ 70, contando a venda uma única vez.&#x27;,
+        subtitle: &#x27;Horário de pico&#x27;,
+        leftTitle: &#x27;Caminho da consulta&#x27;,
+        rightTitle: &#x27;É hora de pico. O total ainda mostra R$ 60.&#x27;,
+        inPlay: &#x27;Muitas consultas chegaram ao mesmo tempo. A equipe precisa conferir o caixa enquanto a nova venda aguarda atualização.&#x27;,
+        solution: &#x27;O sistema precisa se adaptar aos momentos de pico para atender várias consultas ao mesmo tempo, exibindo sempre o último total já calculado (R$ 60) até que a nova venda seja incluída (R$ 70).&#x27;,
         bottomType: &#x27;cards&#x27;,
         leftCard: {
-          title: &#x27;Venda salva&#x27;,
-          value: &#x27;R$ 10,00&#x27;,
-          sub: &#x27;Registro confirmado&#x27;
+          title: &#x27;&#x27;,
+          value: &#x27;Venda de R$ 10&#x27;,
+          sub: &#x27;Salva, aguardando atualização&#x27;
         },
         rightCard: {
           title: &#x27;Último total calculado&#x27;,
           value: &#x27;R$ 60,00&#x27;,
-          sub: &#x27;Venda de R$ 10 ainda não incluída&#x27;
+          sub: &#x27;&#x27;
         },
         renderDiagram: () =&gt; `
           &lt;svg viewBox=&quot;0 0 760 284&quot; class=&quot;w-full h-auto block select-none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
@@ -2347,50 +2340,34 @@
             &lt;text x=&quot;64&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No caixa&lt;/text&gt;
             &lt;text x=&quot;64&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;No sistema&lt;/text&gt;
 
-            &lt;!-- Caixa 1: Registra venda de R$ 10 --&gt;
-            &lt;rect x=&quot;148&quot; y=&quot;38&quot; width=&quot;180&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
-            &lt;text x=&quot;238&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Registra venda de&lt;/text&gt;
-            &lt;text x=&quot;238&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;R$ 10&lt;/text&gt;
+            &lt;!-- Caixa superior esquerda: Equipe consulta o caixa --&gt;
+            &lt;rect x=&quot;176&quot; y=&quot;38&quot; width=&quot;214&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;283&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Equipe consulta&lt;/text&gt;
+            &lt;text x=&quot;283&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;o caixa&lt;/text&gt;
 
-            &lt;!-- Caixa 2 (Destaque Âmbar): Salva a venda e guarda os dados para atualizar o total --&gt;
-            &lt;rect x=&quot;148&quot; y=&quot;176&quot; width=&quot;180&quot; height=&quot;74&quot; rx=&quot;12&quot; fill=&quot;#FFF4DC&quot; stroke=&quot;#B87A14&quot; stroke-width=&quot;1.8&quot;/&gt;
-            &lt;text x=&quot;238&quot; y=&quot;199&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Salva a venda e guarda&lt;/text&gt;
-            &lt;text x=&quot;238&quot; y=&quot;216&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;os dados para atualizar&lt;/text&gt;
-            &lt;text x=&quot;238&quot; y=&quot;233&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;o total&lt;/text&gt;
+            &lt;!-- Caixa inferior esquerda (Destaque Âmbar): Busca o último total calculado --&gt;
+            &lt;rect x=&quot;176&quot; y=&quot;180&quot; width=&quot;214&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#FFF4DC&quot; stroke=&quot;#B87A14&quot; stroke-width=&quot;1.8&quot;/&gt;
+            &lt;text x=&quot;283&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Busca o último&lt;/text&gt;
+            &lt;text x=&quot;283&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;total calculado&lt;/text&gt;
 
-            &lt;!-- Caixa 3: Recebe confirmação --&gt;
-            &lt;rect x=&quot;580&quot; y=&quot;38&quot; width=&quot;162&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
-            &lt;text x=&quot;661&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Recebe&lt;/text&gt;
-            &lt;text x=&quot;661&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;confirmação&lt;/text&gt;
+            &lt;!-- Caixa superior direita: Mostra R$ 60 --&gt;
+            &lt;rect x=&quot;524&quot; y=&quot;38&quot; width=&quot;194&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
+            &lt;text x=&quot;621&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Mostra&lt;/text&gt;
+            &lt;text x=&quot;621&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;R$ 60&lt;/text&gt;
 
-            &lt;!-- Caixa 4: Venda aguarda entrar no total --&gt;
-            &lt;rect x=&quot;364&quot; y=&quot;180&quot; width=&quot;146&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
-            &lt;text x=&quot;437&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Venda aguarda&lt;/text&gt;
-            &lt;text x=&quot;437&quot; y=&quot;226&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;entrar no total&lt;/text&gt;
-
-            &lt;!-- Caixa 5: Inclui a venda no total --&gt;
-            &lt;rect x=&quot;598&quot; y=&quot;180&quot; width=&quot;144&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
-            &lt;text x=&quot;670&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Inclui a venda&lt;/text&gt;
-            &lt;text x=&quot;670&quot; y=&quot;226&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;no total&lt;/text&gt;
-
-            &lt;!-- Setas (passando estritamente pelos corredores livres sem cruzar nenhuma caixa) --&gt;
-            &lt;path d=&quot;M 238 104 L 238 174&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
-            &lt;path d=&quot;M 328 194 L 346 194 L 346 71 L 578 71&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
-            &lt;path d=&quot;M 328 222 L 362 222&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
-            &lt;path d=&quot;M 510 213 L 596 213&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
-
-            &lt;!-- Rótulo na saída da espera antes de &quot;Inclui a venda no total&quot; --&gt;
-            &lt;text x=&quot;554&quot; y=&quot;238&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; fill=&quot;#7A5416&quot;&gt;Quando o envio&lt;/text&gt;
-            &lt;text x=&quot;554&quot; y=&quot;252&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; fill=&quot;#7A5416&quot;&gt;voltar&lt;/text&gt;
+            &lt;!-- Setas limpas --&gt;
+            &lt;path d=&quot;M 283 104 L 283 178&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
+            &lt;path d=&quot;M 390 213 L 457 213 L 457 71 L 522 71&quot; class=&quot;flow-arrow&quot; marker-end=&quot;url(#arr-navy-2)&quot;/&gt;
           &lt;/svg&gt;
         `
       },
       {
         tabLabel: &#x27;3. Envio retomado&#x27;,
+        subtitle: &#x27;Do registro das movimentações à conferência do relatório&#x27;,
         leftTitle: &#x27;Caminho da movimentação&#x27;,
-        rightTitle: &#x27;O envio volta a funcionar&#x27;,
-        inPlay: &#x27;A venda já foi confirmada, mas ainda precisa chegar à área que calcula o total do dia.&#x27;,
-        solution: &#x27;Retomar o envio do aviso guardado e encaminhar a mesma venda para o cálculo.&#x27;,
+        rightTitle: &#x27;Retomada automática sem perda de vendas&#x27;,
+        inPlay: &#x27;Durante uma instabilidade, vendas confirmadas no caixa ficam aguardando envio. Nenhuma movimentação pode ficar esquecida quando o sistema normalizar.&#x27;,
+        solution: &#x27;Identificar as vendas pendentes e reenviar os dados guardados para o cálculo do total do dia, garantindo que tudo seja contabilizado.&#x27;,
         bottomType: &#x27;cards&#x27;,
         leftCard: {
           title: &#x27;Venda enviada&#x27;,
@@ -2423,15 +2400,15 @@
             &lt;text x=&quot;631&quot; y=&quot;66&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Mantém a venda&lt;/text&gt;
             &lt;text x=&quot;631&quot; y=&quot;85&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;registrada&lt;/text&gt;
 
-            &lt;!-- Caixa inferior 1: Identifica o aviso pendente --&gt;
+            &lt;!-- Caixa inferior 1: Identifica a venda pendente --&gt;
             &lt;rect x=&quot;148&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
-            &lt;text x=&quot;235&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Identifica o aviso&lt;/text&gt;
+            &lt;text x=&quot;235&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;Identifica a venda&lt;/text&gt;
             &lt;text x=&quot;235&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#16263E&quot;&gt;pendente&lt;/text&gt;
 
-            &lt;!-- Caixa inferior 2 (Destaque Âmbar): Envia o aviso guardado --&gt;
+            &lt;!-- Caixa inferior 2 (Destaque Âmbar): Envia os dados guardados --&gt;
             &lt;rect x=&quot;346&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#FFF4DC&quot; stroke=&quot;#B87A14&quot; stroke-width=&quot;1.8&quot;/&gt;
-            &lt;text x=&quot;433&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Envia o aviso&lt;/text&gt;
-            &lt;text x=&quot;433&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;guardado&lt;/text&gt;
+            &lt;text x=&quot;433&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;Envia os dados&lt;/text&gt;
+            &lt;text x=&quot;433&quot; y=&quot;227&quot; text-anchor=&quot;middle&quot; font-size=&quot;13.5&quot; font-weight=&quot;700&quot; fill=&quot;#2B1D04&quot;&gt;guardados&lt;/text&gt;
 
             &lt;!-- Caixa inferior 3: Recebe a movimentação --&gt;
             &lt;rect x=&quot;544&quot; y=&quot;180&quot; width=&quot;174&quot; height=&quot;66&quot; rx=&quot;12&quot; fill=&quot;#F7FAFF&quot; stroke=&quot;#4A6A94&quot; stroke-width=&quot;1.6&quot;/&gt;
@@ -2446,10 +2423,11 @@
       },
       {
         tabLabel: &#x27;4. Total atualizado&#x27;,
+        subtitle: &#x27;Do registro das movimentações à conferência do relatório&#x27;,
         leftTitle: &#x27;Caminho da movimentação&#x27;,
-        rightTitle: &#x27;A venda entrou no total&#x27;,
-        inPlay: &#x27;Se a mesma movimentação chegar de novo, contá-la duas vezes deixaria o total incorreto.&#x27;,
-        solution: &#x27;Incluir a venda uma única vez e mostrar R$ 70 na consulta. Uma nova entrega da mesma venda mantém esse valor.&#x27;,
+        rightTitle: &#x27;Saldo consolidado e protegido contra duplicidade&#x27;,
+        inPlay: &#x27;A equipe precisa confiar que o total exibido reflete exatamente o que foi vendido, sem risco de valores duplicados após uma instabilidade.&#x27;,
+        solution: &#x27;Garantir que cada venda entre no cálculo apenas uma vez, atualizando o saldo de R$ 60 para R$ 70 e protegendo o total contra reprocessamentos.&#x27;,
         bottomType: &#x27;cards&#x27;,
         leftCard: {
           title: &#x27;Entrada aplicada&#x27;,
@@ -2506,6 +2484,7 @@
       },
       {
         tabLabel: &#x27;5. Exportar relatório&#x27;,
+        subtitle: &#x27;Do registro das movimentações à conferência do relatório&#x27;,
         leftTitle: &#x27;Caminho do relatório&#x27;,
         rightTitle: &#x27;Exportar relatório&#x27;,
         inPlay: &#x27;Quem confere o caixa precisa saber se os totais do arquivo batem com as entradas e saídas detalhadas.&#x27;,
@@ -6075,7 +6054,7 @@
         &lt;span class=&quot;eyebrow&quot;&gt;Arquitetura de Solução em detalhe &amp;bull; Controle de Caixa&lt;/span&gt;
         &lt;h1 id=&quot;header-title&quot;&gt;Controle de Caixa: Arquitetura de Solução em detalhe&lt;/h1&gt;
         &lt;p id=&quot;header-desc&quot;&gt;
-          A arquitetura hexagonal organiza a solução em torno das regras do caixa. Nas fronteiras em que esse padrão foi aplicado, como a mensageria, a aplicação usa uma porta, o contrato que define como enviar um evento, e um adaptador, que executa o envio no RabbitMQ. Assim, uma troca de mensageiro concentra as alterações no adaptador e preserva as regras financeiras.&lt;br&gt;&lt;br&gt;No Controle de Caixa, o registro de lançamentos passa pelas regras de negócio. A consulta lê o movimento líquido diário já calculado na base da Consolidação. Como a atualização acontece em segundo plano, o operador pode continuar registrando movimentações mesmo quando a consulta está indisponível, desde que Lançamentos e seu banco estejam operando.
+          A arquitetura hexagonal organiza a solução em torno das regras do negócio. Nas fronteiras em que esse padrão foi aplicado, como na mensageria, o núcleo define uma porta (o contrato de envio de eventos) e delega a execução técnica a um adaptador (implementado para o RabbitMQ). Assim, uma eventual troca de broker concentra as alterações apenas no adaptador, mantendo intactas as regras financeiras.&lt;br&gt;&lt;br&gt;No Controle de Caixa, todo registro passa pelas regras de validação e persistência antes de gerar o evento de atualização. Já a consulta lê o movimento líquido diário diretamente da base consolidada. Como essa consolidação ocorre de forma assíncrona em segundo plano, a operação do caixa não para: o operador continua registrando movimentações normalmente mesmo se o módulo de consulta estiver indisponível, bastando que o serviço de Lançamentos e seu banco estejam ativos.
         &lt;/p&gt;
       &lt;/div&gt;
 
@@ -7539,7 +7518,7 @@
           legDip.textContent = &quot;Independência tecnológica (troca de ferramentas sem alterar regras)&quot;;
         } else {
           headerDesc.innerHTML =
-            &quot;A arquitetura hexagonal organiza a solução em torno das regras do caixa. Nas fronteiras em que esse padrão foi aplicado, como a mensageria, a aplicação usa uma porta, o contrato que define como enviar um evento, e um adaptador, que executa o envio no RabbitMQ. Assim, uma troca de mensageiro concentra as alterações no adaptador e preserva as regras financeiras.&lt;br&gt;&lt;br&gt;No Controle de Caixa, o registro de lançamentos passa pelas regras de negócio. A consulta lê o movimento líquido diário já calculado na base da Consolidação. Como a atualização acontece em segundo plano, o operador pode continuar registrando movimentações mesmo quando a consulta está indisponível, desde que Lançamentos e seu banco estejam operando.&quot;;
+            &quot;A arquitetura hexagonal organiza a solução em torno das regras do negócio. Nas fronteiras em que esse padrão foi aplicado, como na mensageria, o núcleo define uma porta (o contrato de envio de eventos) e delega a execução técnica a um adaptador (implementado para o RabbitMQ). Assim, uma eventual troca de broker concentra as alterações apenas no adaptador, mantendo intactas as regras financeiras.&lt;br&gt;&lt;br&gt;No Controle de Caixa, todo registro passa pelas regras de validação e persistência antes de gerar o evento de atualização. Já a consulta lê o movimento líquido diário diretamente da base consolidada. Como essa consolidação ocorre de forma assíncrona em segundo plano, a operação do caixa não para: o operador continua registrando movimentações normalmente mesmo se o módulo de consulta estiver indisponível, bastando que o serviço de Lançamentos e seu banco estejam ativos.&quot;;
           diagramTitle.textContent =
             &quot;Mapa da arquitetura hexagonal — Controle de Caixa (pontos de contato nos vértices do hexágono)&quot;;
           legExec.textContent = &quot;Fluxo de Execução / Chamada&quot;;
