@@ -3637,7 +3637,10 @@
     .ctxa-impact-ico svg{width:20px;height:20px}
     .ctxa-foot{margin-top:20px;background:#F4F7FB;border:1px solid #DCE6F5;border-radius:12px;padding:10px 16px;text-align:center;font-size:13px;font-weight:500;color:#1E2E4A}
     @media (max-width:900px){.ctxa-grid3,.ctxa-grid3b,.ctxa-grid2{grid-template-columns:1fr}}
-&lt;/style&gt;
+    .svg-frame-noscroll { scrollbar-width: none; }
+    .svg-frame-noscroll svg { min-width: 0; }
+    .svg-frame-noscroll::-webkit-scrollbar { display: none; }
+  &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;container&quot;&gt;
@@ -3759,7 +3762,7 @@
 
         &lt;div class=&quot;arch-grid&quot;&gt;
           &lt;!-- Diagrama 1: fluxo_dados_bancos_e_broker.svg com rótulos completos --&gt;
-          &lt;div class=&quot;svg-frame&quot;&gt;
+          &lt;div class=&quot;svg-frame svg-frame-noscroll&quot;&gt;
             &lt;svg
               id=&quot;macro-svg&quot;
               viewBox=&quot;0 0 740 530&quot;
@@ -3922,7 +3925,7 @@
                 &lt;span class=&quot;arch-card-badge&quot;&gt;Domínio de Leitura&lt;/span&gt;
               &lt;/div&gt;
               &lt;p&gt;
-                Consome os eventos de forma independente, garante que reenvios não dupliquem valores e mantém uma base dedicada para responder consultas de saldo. A medição preliminar do QA3 registrou p95 de 98 ms; a medição oficial fica para o MVP2, com meta de até 300 ms.
+                Consome os eventos de forma independente, garante que reenvios não dupliquem valores e mantém uma base dedicada para responder consultas de saldo.
               &lt;/p&gt;
             &lt;/button&gt;
           &lt;/div&gt;
@@ -4909,7 +4912,7 @@
             &lt;article class=&quot;guarantee-card&quot;&gt;
               &lt;span class=&quot;guarantee-kicker&quot;&gt;Leitura separada&lt;/span&gt;
               &lt;p class=&quot;guarantee-metric&quot;&gt;Visão consolidada de saldo&lt;/p&gt;
-              &lt;p class=&quot;guarantee-desc&quot;&gt;&lt;strong&gt;Benefício:&lt;/strong&gt; as consultas de saldo usam um banco dedicado, sem disputar o banco de lançamentos. &lt;strong&gt;Como ajuda o case:&lt;/strong&gt; separa leitura e escrita e sustenta a meta de consulta. A medição preliminar de carga registrou p95 de 98 ms; a medição oficial fica para o MVP2.&lt;/p&gt;
+              &lt;p class=&quot;guarantee-desc&quot;&gt;&lt;strong&gt;Benefício:&lt;/strong&gt; as consultas de saldo usam um banco dedicado, sem disputar o banco de lançamentos. &lt;strong&gt;Como ajuda o case:&lt;/strong&gt; separa leitura e escrita e sustenta a meta de consulta.&lt;/p&gt;
             &lt;/article&gt;
             &lt;article class=&quot;guarantee-card&quot;&gt;
               &lt;span class=&quot;guarantee-kicker&quot;&gt;Resiliência&lt;/span&gt;
@@ -4917,9 +4920,19 @@
               &lt;p class=&quot;guarantee-desc&quot;&gt;&lt;strong&gt;DLQ (dead-letter queue):&lt;/strong&gt; fila para onde vão as mensagens que falham depois de várias tentativas. Ficam guardadas para análise e reenvio. &lt;strong&gt;Benefício:&lt;/strong&gt; falhas temporárias se resolvem sozinhas no próximo ciclo, e falhas persistentes não se perdem. &lt;strong&gt;Como ajuda o case:&lt;/strong&gt; a mensagem vai para a DLQ e, após a correção, o reenvio aplica o valor uma única vez.&lt;/p&gt;
             &lt;/article&gt;
             &lt;article class=&quot;guarantee-card&quot;&gt;
-              &lt;span class=&quot;guarantee-kicker&quot;&gt;Acesso e conferência&lt;/span&gt;
-              &lt;p class=&quot;guarantee-metric&quot;&gt;Nginx e exportação em CSV&lt;/p&gt;
-              &lt;p class=&quot;guarantee-desc&quot;&gt;&lt;strong&gt;Nginx:&lt;/strong&gt; servidor de entrada que recebe cada requisição e a encaminha ao serviço certo, de lançamentos ou de saldo. &lt;strong&gt;Benefício:&lt;/strong&gt; ponto único de entrada para lançamentos e consultas, e a exportação em CSV permite conferir os lançamentos fora do sistema. &lt;strong&gt;Como ajuda o case:&lt;/strong&gt; atende a capacidade de exportação do Controle de Lançamentos e a integração pela API. As rotas ainda precisam ser confirmadas no código.&lt;/p&gt;
+              &lt;span class=&quot;guarantee-kicker&quot;&gt;Borda&lt;/span&gt;
+              &lt;p class=&quot;guarantee-metric&quot;&gt;Nginx&lt;/p&gt;
+              &lt;p class=&quot;guarantee-desc&quot;&gt;&lt;strong&gt;Nginx:&lt;/strong&gt; componente responsável por receber requisições e encaminhar ao serviço certo, fazer balanceamento de carga para distribuir entre réplicas. &lt;strong&gt;Benefício:&lt;/strong&gt; ponto único de entrada para lançamentos e consultas e resiliência por demanda.&lt;/p&gt;
+            &lt;/article&gt;
+            &lt;article class=&quot;guarantee-card&quot;&gt;
+              &lt;span class=&quot;guarantee-kicker&quot;&gt;Conferência&lt;/span&gt;
+              &lt;p class=&quot;guarantee-metric&quot;&gt;Exportação em CSV&lt;/p&gt;
+              &lt;p class=&quot;guarantee-desc&quot;&gt;A exportação permite baixar os lançamentos de um período e os totais de cada dia para conferência em uma planilha. Os totais são calculados a partir dos mesmos registros que aparecem no arquivo, o que facilita verificar se os valores batem. A exportação faz parte do controle de consolidados e pode ser solicitada pela API.&lt;/p&gt;
+            &lt;/article&gt;
+            &lt;article class=&quot;guarantee-card&quot;&gt;
+              &lt;span class=&quot;guarantee-kicker&quot;&gt;Segurança&lt;/span&gt;
+              &lt;p class=&quot;guarantee-metric&quot;&gt;Identidade e acesso&lt;/p&gt;
+              &lt;p class=&quot;guarantee-desc&quot;&gt;Toda requisição é autenticada na entrada do sistema. Cada serviço verifica se o usuário tem permissão para a operação solicitada. Uma requisição sem autenticação ou sem permissão é recusada com erro sem alterar o caixa.&lt;/p&gt;
             &lt;/article&gt;
         &lt;/div&gt;
       &lt;/section&gt;
@@ -5844,6 +5857,7 @@
     }
 
     .svg-viewport {
+      scrollbar-width: none;
       width: 100%;
       overflow: auto;
       background-color: #fbfcfe;
@@ -5852,6 +5866,7 @@
       padding: 0.65rem;
       cursor: grab;
     }
+    .svg-viewport::-webkit-scrollbar { display: none; }
 
     .svg-viewport:active {
       cursor: grabbing;
